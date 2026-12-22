@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { Button } from 'flowbite-react';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useId } from 'react';
 import { useRouter } from 'next/navigation';
 
 import { customTheme } from '../styles/themes';
@@ -24,8 +24,8 @@ const ContactForm: React.FC = function () {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  // Generate a unique ID for the widget container on each mount
-  const [recaptchaId] = useState(() => `recaptcha-widget-${Math.random().toString(36).substr(2, 9)}`);
+  // useId gives the server and browser the same ID for the widget container
+  const recaptchaId = `recaptcha-widget-${useId()}`;
 
   useEffect(() => {
     // Remove any previous widget
@@ -247,6 +247,11 @@ const ContactForm: React.FC = function () {
                   onChange={handleChange}
                 ></textarea>
               </div>
+              {/* The widget is a cross-origin iframe, so round it by clipping the wrapper */}
+              <div
+                id={recaptchaId}
+                className='w-fit [clip-path:inset(2px_round_10px)] [zoom:0.85]'
+              />
               <Button
                 theme={customTheme.button}
                 color='alternative'
@@ -256,7 +261,6 @@ const ContactForm: React.FC = function () {
               >
                 {isSubmitting ? 'Sending message' : 'Send Message'}
               </Button>
-              <div id={recaptchaId} className='mt-4' />
             </form>
           </div>
         </section>

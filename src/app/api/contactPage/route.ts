@@ -3,7 +3,8 @@ import nodemailer from 'nodemailer';
 
 export async function POST(req: Request) {
   const body = await req.json();
-  const { name, email, message, recaptchaToken } = body;
+  const { firstName, lastName, email, subject, message, recaptchaToken } = body;
+  const name = `${firstName} ${lastName}`;
 
   // Verify reCAPTCHA token directly with Google API
   const secretKey = process.env.RECAPTCHA_SECRET_KEY;
@@ -33,10 +34,11 @@ export async function POST(req: Request) {
   });
 
   const mailOptions = {
-    from: email,
+    from: process.env.GMAIL_USER,
+    replyTo: email,
     to: process.env.GMAIL_USER,
-    subject: `New Contact Form Submission from ${name}`,
-    text: `Name: ${name}\nEmail: ${email}\nMessage: ${message}`,
+    subject: `New Contact Form Submission from ${name}: ${subject}`,
+    text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject}\nMessage: ${message}`,
   };
 
   try {
