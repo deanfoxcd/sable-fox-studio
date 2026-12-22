@@ -3,7 +3,6 @@
 import Image from 'next/image';
 import { Button } from 'flowbite-react';
 import { useState, useEffect, useId } from 'react';
-import { useRouter } from 'next/navigation';
 
 import { customTheme } from '../styles/themes';
 
@@ -16,7 +15,6 @@ const ContactForm: React.FC = function () {
     message: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const router = useRouter();
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -98,7 +96,6 @@ const ContactForm: React.FC = function () {
           subject: '',
           message: '',
         });
-        router.push('/');
       } else {
         alert('Failed to send message.');
       }
