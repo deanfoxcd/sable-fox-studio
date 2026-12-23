@@ -1,19 +1,15 @@
-import { redirect } from 'next/navigation';
-
 import AddProductButton from '@/app/_components/buttonAddProduct';
 import LogOutButton from '@/app/_components/logOutButton';
 import ProductsListWithModal from '@/app/_components/productsListWithModal';
 import { getProducts } from '@/app/_lib/productActions';
 import { Product } from '@/app/types';
+import { requireAdmin } from '@/app/utils/supabase/admin';
 import { createClient } from '@/app/utils/supabase/server';
 
 export default async function PrivateProductsPage() {
   const supabase = await createClient();
 
-  const { data, error } = await supabase.auth.getUser();
-  if (error || !data?.user) {
-    redirect('/login');
-  }
+  await requireAdmin(supabase);
 
   const products: Product[] | null = await getProducts();
 
