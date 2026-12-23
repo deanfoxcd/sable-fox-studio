@@ -1,10 +1,12 @@
 'use client';
 
 import { Button } from 'flowbite-react';
+import { useActionState, useState } from 'react';
 import { useFormStatus } from 'react-dom';
 
 import { customTheme } from '../styles/themes';
 import { save } from '../_lib/newsletterActions';
+import type { SignupResult } from '../_lib/signup';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -24,7 +26,37 @@ function SubmitButton() {
 const inputStyle =
   'bg-white text-black p-3 border-1 border-[var(--main-brown)] rounded-lg focus:border-2 focus:border-[var(--main-brown)] focus:ring-1 focus:ring-[var(--main-brown)] outline-none';
 
+const resultMessages: Record<SignupResult, string> = {
+  subscribed: 'Thanks for joining! You are on the list.',
+  'already-subscribed': 'That email is already subscribed.',
+  failed: 'Sorry, we could not sign you up. Please try again.',
+};
+
+const emptyFields = { firstName: '', lastName: '', email: '' };
+
 const Newsletter: React.FC = function () {
+  // Controlled, so the form reset after an action keeps what was typed
+  const [fields, setFields] = useState(emptyFields);
+
+  const [result, formAction] = useActionState(
+    async (previous: SignupResult | null, formData: FormData) => {
+      let outcome: SignupResult;
+      try {
+        outcome = await save(previous, formData);
+      } catch {
+        // The request itself failed, e.g. the visitor is offline
+        outcome = 'failed';
+      }
+      if (outcome !== 'failed') setFields(emptyFields);
+      return outcome;
+    },
+    null
+  );
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setFields({ ...fields, [e.target.name]: e.target.value });
+  };
+
   return (
     <section className='bg-transparent text-white mb-20'>
       <div className='mx-auto max-w-screen-xl lg:py-8 lg:px-2'>
@@ -37,7 +69,7 @@ const Newsletter: React.FC = function () {
             a spot opens up on the commissions waiting list, and learn more
             about the behind the scenes in the studio!
           </p>
-          <form action={save}>
+          <form action={formAction}>
             <div className='items-center mx-auto mb-3 space-y-4 max-w-screen-sm sm:flex-col sm:space-y-0'>
               <div className='flex gap-4 p-4'>
                 <label
@@ -49,6 +81,8 @@ const Newsletter: React.FC = function () {
                 <input
                   type='text'
                   name='firstName'
+                  value={fields.firstName}
+                  onChange={handleChange}
                   id='firstName'
                   placeholder='First Name'
                   className={[inputStyle, 'w-full'].join(' ')}
@@ -62,6 +96,8 @@ const Newsletter: React.FC = function () {
                 <input
                   type='text'
                   name='lastName'
+                  value={fields.lastName}
+                  onChange={handleChange}
                   id='lastName'
                   placeholder='Last Name'
                   className={[inputStyle, 'w-full'].join(' ')}
@@ -80,6 +116,8 @@ const Newsletter: React.FC = function () {
                   placeholder='Email address'
                   type='email'
                   name='email'
+                  value={fields.email}
+                  onChange={handleChange}
                   id='email'
                   required
                 />
@@ -88,6 +126,12 @@ const Newsletter: React.FC = function () {
                 <SubmitButton />
               </div>
             </div>
+            <p
+              role='status'
+              className='text-center text-lg'
+            >
+              {result && resultMessages[result]}
+            </p>
           </form>
         </div>
       </div>
