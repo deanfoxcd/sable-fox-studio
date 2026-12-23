@@ -1,5 +1,12 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import AboutAccordion from '../_components/aboutAccordion';
+
+export const metadata: Metadata = {
+  title: 'About',
+  description:
+    'Meet Isabelle Fox, the artist behind Sable Fox Studio, based in the foothills of the Smoky Mountains of Tennessee.',
+};
 
 const page: React.FC = function () {
   return (

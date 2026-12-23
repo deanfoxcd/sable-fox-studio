@@ -1,6 +1,12 @@
+import type { Metadata } from 'next';
 import './globals.css';
 import ScrollToJoinSection from './_components/ScrollToJoinSection';
 import LandingPage from './_components/landingPage';
+
+export const metadata: Metadata = {
+  description:
+    'Nostalgic fine art by Isabelle Fox that honors the beauty of nature. Explore the portfolio and join the studio newsletter.',
+};
 
 export default function Home() {
   return (
