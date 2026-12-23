@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 
 const backgroundMap: Record<string, string> = {
@@ -36,12 +37,20 @@ export default function BackgroundImage() {
   if (!bg) bg = '/images/black.jpg';
 
   return (
-    <img
-      src={bg}
-      alt='Background-Image'
-      className='fixed inset-0 w-full h-full object-cover -z-10'
+    <div
+      className='fixed inset-0 -z-10'
       aria-hidden='true'
-      draggable={false}
-    />
+    >
+      <Image
+        src={bg}
+        alt=''
+        fill
+        priority
+        // A tall screen crops the sides, so it needs more than the screen width
+        sizes='max(100vw, 135vh)'
+        className='object-cover'
+        draggable={false}
+      />
+    </div>
   );
 }
