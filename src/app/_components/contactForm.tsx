@@ -158,7 +158,7 @@ const ContactForm: React.FC = function () {
         </p>
         <Image
           src='/images/contact.jpg'
-          alt='contact form'
+          alt='Isabelle Fox laughing as she sits at her desk'
           width='500'
           height='20'
           className='py-4'

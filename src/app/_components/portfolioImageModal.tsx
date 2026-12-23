@@ -2,9 +2,11 @@ import Image from 'next/image';
 
 const PortfolioImageModal = ({
   imageName,
+  alt,
   onClose,
 }: {
   imageName: string;
+  alt: string;
   onClose: () => void;
 }) => {
   return (
@@ -14,7 +16,7 @@ const PortfolioImageModal = ({
     >
       <Image
         src={imageName}
-        alt=''
+        alt={alt}
         width={1200}
         height={800}
         style={{

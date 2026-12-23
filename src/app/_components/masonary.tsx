@@ -6,18 +6,20 @@ import { useEffect, useState } from 'react';
 import PortfolioImageModal from './portfolioImageModal';
 
 const images = [
-  { id: 1, imageName: '/portfolio/charcoal-dog.jpg' },
-  { id: 2, imageName: '/portfolio/arctic-fox.jpg' },
-  { id: 3, imageName: '/portfolio/baby-fox.jpg' },
-  { id: 4, imageName: '/portfolio/hunting-dog.jpg' },
-  { id: 5, imageName: '/portfolio/hyena.jpg' },
-  { id: 6, imageName: '/portfolio/two-arctic-foxes.jpg' },
-  { id: 7, imageName: '/portfolio/two-wolves.jpg' },
+  { id: 1, imageName: '/portfolio/charcoal-dog.jpg', alt: 'Charcoal drawing of a hound in profile' },
+  { id: 2, imageName: '/portfolio/arctic-fox.jpg', alt: 'Painting of an arctic fox sitting in grass with its eyes closed' },
+  { id: 3, imageName: '/portfolio/baby-fox.jpg', alt: 'Painting of a fox cub trotting through a mossy wood with bluebells' },
+  { id: 4, imageName: '/portfolio/hunting-dog.jpg', alt: 'Painting of a brown dog holding a pheasant in its mouth' },
+  { id: 5, imageName: '/portfolio/hyena.jpg', alt: 'Painting of an African wild dog in dry grass before blue hills' },
+  { id: 6, imageName: '/portfolio/two-arctic-foxes.jpg', alt: 'Painting of a white arctic fox and a dark arctic fox in snow' },
+  { id: 7, imageName: '/portfolio/two-wolves.jpg', alt: 'Painting of a black wolf and a white wolf among birch trees' },
 ];
+
+type Artwork = (typeof images)[number];
 
 const Masonary: React.FC = function () {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-  const [selectedImage, setSelectedImage] = useState<string>('');
+  const [selectedImage, setSelectedImage] = useState<Artwork | null>(null);
   const [columns, setColumns] = useState<number>(3);
 
   useEffect(() => {
@@ -35,12 +37,12 @@ const Masonary: React.FC = function () {
 
   const onClose = () => {
     setIsModalOpen(false);
-    setSelectedImage('');
+    setSelectedImage(null);
   };
 
-  const onImageClick = (imageName: string) => {
+  const onImageClick = (image: Artwork) => {
     setIsModalOpen(true);
-    setSelectedImage(imageName);
+    setSelectedImage(image);
   };
 
   return (
@@ -60,15 +62,17 @@ const Masonary: React.FC = function () {
           >
             <PortfolioCard
               imageName={data.imageName}
-              onImageClick={onImageClick}
+              alt={data.alt}
+              onImageClick={() => onImageClick(data)}
             />
           </div>
         )}
       />
 
-      {isModalOpen && (
+      {isModalOpen && selectedImage && (
         <PortfolioImageModal
-          imageName={selectedImage}
+          imageName={selectedImage.imageName}
+          alt={selectedImage.alt}
           onClose={onClose}
         />
       )}

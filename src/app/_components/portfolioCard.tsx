@@ -5,10 +5,12 @@ import Image from 'next/image';
 
 const PortfolioCard = ({
   imageName,
+  alt,
   onImageClick,
 }: {
   imageName: string;
-  onImageClick: (imageName: string) => void;
+  alt: string;
+  onImageClick: () => void;
 }) => {
   return (
     <div className='text-white'>
@@ -17,7 +19,7 @@ const PortfolioCard = ({
           <div className='w-full cursor-pointer'>
             <Image
               src={imageName}
-              alt=''
+              alt={alt}
               width={350}
               height={350}
               style={{
@@ -28,7 +30,7 @@ const PortfolioCard = ({
                 display: 'block',
               }}
               priority={true}
-              onClick={() => onImageClick(imageName)}
+              onClick={onImageClick}
             />
           </div>
         </div>
