@@ -6,6 +6,19 @@ import { useState, useEffect, useId } from 'react';
 
 import { customTheme } from '../styles/themes';
 
+const statusMessages = {
+  sent: 'Thanks! Your message has been sent.',
+  failed: 'Sorry, your message could not be sent. Please try again.',
+  'missing-captcha': 'Please complete the reCAPTCHA.',
+};
+
+// Clears the widget so the visitor can get a new token
+function resetCaptcha() {
+  (
+    window as unknown as { grecaptcha?: { reset: () => void } }
+  ).grecaptcha?.reset();
+}
+
 const ContactForm: React.FC = function () {
   const [formData, setFormData] = useState({
     firstName: '',
@@ -15,6 +28,9 @@ const ContactForm: React.FC = function () {
     message: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [status, setStatus] = useState<keyof typeof statusMessages | null>(null);
+  // Changes on every send, so a repeated message is announced again
+  const [attempt, setAttempt] = useState(0);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -58,6 +74,7 @@ const ContactForm: React.FC = function () {
 
     // Cleanup: Remove script and widget on unmount
     return () => {
+      window.removeEventListener('online', resetCaptcha);
       const script = document.getElementById('recaptcha-script');
       if (script && script.parentNode) {
         script.parentNode.removeChild(script);
@@ -70,12 +87,14 @@ const ContactForm: React.FC = function () {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setStatus(null);
+    setAttempt((count) => count + 1);
 
     const token = (
       window as unknown as { grecaptcha?: { getResponse: () => string } }
     ).grecaptcha?.getResponse();
     if (!token) {
-      alert('Please complete the reCAPTCHA');
+      setStatus('missing-captcha');
       setIsSubmitting(false);
       return;
     }
@@ -88,7 +107,7 @@ const ContactForm: React.FC = function () {
       });
 
       if (res.ok) {
-        alert('Message sent successfully!');
+        setStatus('sent');
         setFormData({
           firstName: '',
           lastName: '',
@@ -97,15 +116,18 @@ const ContactForm: React.FC = function () {
           message: '',
         });
       } else {
-        alert('Failed to send message.');
+        setStatus('failed');
       }
-    } catch (error) {
-      alert('An error occurred.');
+    } catch {
+      setStatus('failed');
     } finally {
       setIsSubmitting(false);
-      (
-        window as unknown as { grecaptcha?: { reset: () => void } }
-      ).grecaptcha?.reset();
+      // Resetting offline would replace the widget with a broken frame
+      if (navigator.onLine) {
+        resetCaptcha();
+      } else {
+        window.addEventListener('online', resetCaptcha, { once: true });
+      }
     }
   };
 
@@ -258,6 +280,22 @@ const ContactForm: React.FC = function () {
               >
                 {isSubmitting ? 'Sending message' : 'Send Message'}
               </Button>
+              {/* Always rendered, so screen readers notice when text appears */}
+              <p role='status'>
+                {status && (
+                  <span
+                    key={attempt}
+                    className={[
+                      'block rounded-lg border p-3 text-center text-lg',
+                      status === 'sent'
+                        ? 'border-[var(--main-brown)] bg-gray-100 text-gray-900'
+                        : 'border-red-800 bg-red-50 text-red-900',
+                    ].join(' ')}
+                  >
+                    {statusMessages[status]}
+                  </span>
+                )}
+              </p>
             </form>
           </div>
         </section>
