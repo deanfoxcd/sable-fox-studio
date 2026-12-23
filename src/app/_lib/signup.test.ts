@@ -48,4 +48,20 @@ describe('submitSignup', () => {
 
     expect(result).toBe('failed');
   });
+
+  it('ignores capitals and surrounding spaces in the email', async () => {
+    const added: Signup[] = [];
+
+    await submitSignup(
+      { ...signup, email: '  Ada@Example.COM ' },
+      {
+        addSubscriber: async (subscriber) => {
+          added.push(subscriber);
+          return { error: null };
+        },
+      }
+    );
+
+    expect(added).toEqual([signup]);
+  });
 });

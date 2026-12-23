@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from 'flowbite-react';
-import { useActionState } from 'react';
+import { useActionState, useState } from 'react';
 import { useFormStatus } from 'react-dom';
 
 import { customTheme } from '../styles/themes';
@@ -32,8 +32,30 @@ const resultMessages: Record<SignupResult, string> = {
   failed: 'Sorry, we could not sign you up. Please try again.',
 };
 
+const emptyFields = { firstName: '', lastName: '', email: '' };
+
 const Newsletter: React.FC = function () {
-  const [result, formAction] = useActionState(save, null);
+  // Controlled, so the form reset after an action keeps what was typed
+  const [fields, setFields] = useState(emptyFields);
+
+  const [result, formAction] = useActionState(
+    async (previous: SignupResult | null, formData: FormData) => {
+      let outcome: SignupResult;
+      try {
+        outcome = await save(previous, formData);
+      } catch {
+        // The request itself failed, e.g. the visitor is offline
+        outcome = 'failed';
+      }
+      if (outcome !== 'failed') setFields(emptyFields);
+      return outcome;
+    },
+    null
+  );
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setFields({ ...fields, [e.target.name]: e.target.value });
+  };
 
   return (
     <section className='bg-transparent text-white mb-20'>
@@ -59,6 +81,8 @@ const Newsletter: React.FC = function () {
                 <input
                   type='text'
                   name='firstName'
+                  value={fields.firstName}
+                  onChange={handleChange}
                   id='firstName'
                   placeholder='First Name'
                   className={[inputStyle, 'w-full'].join(' ')}
@@ -72,6 +96,8 @@ const Newsletter: React.FC = function () {
                 <input
                   type='text'
                   name='lastName'
+                  value={fields.lastName}
+                  onChange={handleChange}
                   id='lastName'
                   placeholder='Last Name'
                   className={[inputStyle, 'w-full'].join(' ')}
@@ -90,6 +116,8 @@ const Newsletter: React.FC = function () {
                   placeholder='Email address'
                   type='email'
                   name='email'
+                  value={fields.email}
+                  onChange={handleChange}
                   id='email'
                   required
                 />

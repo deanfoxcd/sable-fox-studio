@@ -21,7 +21,9 @@ export async function submitSignup(
   { addSubscriber }: SignupDeps
 ): Promise<SignupResult> {
   try {
-    const { error } = await addSubscriber(signup);
+    // The unique index is case-sensitive, so normalize before inserting
+    const email = signup.email.trim().toLowerCase();
+    const { error } = await addSubscriber({ ...signup, email });
     if (!error) return 'subscribed';
     return error.code === DUPLICATE_KEY ? 'already-subscribed' : 'failed';
   } catch {
