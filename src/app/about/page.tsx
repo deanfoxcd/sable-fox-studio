@@ -38,7 +38,7 @@ const page: React.FC = function () {
         <div className='w-full max-w-xs mx-auto aspect-[3/4] h-auto relative mt-6 xl:mt-0 xl:w-64 xl:aspect-[3/4] xl:h-auto xl:mx-0 xl:max-w-none'>
           <Image
             src='/images/about-1.jpeg'
-            alt='Belle'
+            alt='Isabelle Fox smiling, seated at her desk by lamplight'
             fill
             className='object-cover rounded-lg'
             sizes='(max-width: 1024px) 100vw, 50vw'

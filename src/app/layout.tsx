@@ -47,7 +47,7 @@ export default function RootLayout({
           />
         </head>
         <body
-          className={`${cormorant.className} antialiase min-h-screen flex flex-col`}
+          className={`${cormorant.className} antialiased min-h-screen flex flex-col`}
         >
           <div>
             <BackgroundImage />
