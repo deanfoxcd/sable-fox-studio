@@ -1,19 +1,23 @@
 'use server';
 
 import { supabase } from '../utils/supabase/client';
+import { submitSignup, type SignupResult } from './signup';
 
-export async function save(formData: FormData) {
-  const firstName = formData.get('firstName');
-  const lastName = formData.get('lastName');
-  const email = formData.get('email');
+export async function save(
+  _previous: SignupResult | null,
+  formData: FormData
+): Promise<SignupResult> {
+  const signup = {
+    firstName: String(formData.get('firstName') ?? ''),
+    lastName: String(formData.get('lastName') ?? ''),
+    email: String(formData.get('email') ?? ''),
+  };
 
-  const { data, error } = await supabase
-    .from('subscribers')
-    .insert([{ firstName, lastName, email }])
-    .select();
-
-  if (error) {
-    console.log(error);
-    return;
-  }
+  return submitSignup(signup, {
+    async addSubscriber(subscriber) {
+      const { error } = await supabase.from('subscribers').insert([subscriber]);
+      if (error) console.log(error);
+      return { error };
+    },
+  });
 }

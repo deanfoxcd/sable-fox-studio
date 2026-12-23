@@ -1,10 +1,12 @@
 'use client';
 
 import { Button } from 'flowbite-react';
+import { useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
 
 import { customTheme } from '../styles/themes';
 import { save } from '../_lib/newsletterActions';
+import type { SignupResult } from '../_lib/signup';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -24,7 +26,15 @@ function SubmitButton() {
 const inputStyle =
   'bg-white text-black p-3 border-1 border-[var(--main-brown)] rounded-lg focus:border-2 focus:border-[var(--main-brown)] focus:ring-1 focus:ring-[var(--main-brown)] outline-none';
 
+const resultMessages: Record<SignupResult, string> = {
+  subscribed: 'Thanks for joining! You are on the list.',
+  'already-subscribed': 'That email is already subscribed.',
+  failed: 'Sorry, we could not sign you up. Please try again.',
+};
+
 const Newsletter: React.FC = function () {
+  const [result, formAction] = useActionState(save, null);
+
   return (
     <section className='bg-transparent text-white mb-20'>
       <div className='mx-auto max-w-screen-xl lg:py-8 lg:px-2'>
@@ -37,7 +47,7 @@ const Newsletter: React.FC = function () {
             a spot opens up on the commissions waiting list, and learn more
             about the behind the scenes in the studio!
           </p>
-          <form action={save}>
+          <form action={formAction}>
             <div className='items-center mx-auto mb-3 space-y-4 max-w-screen-sm sm:flex-col sm:space-y-0'>
               <div className='flex gap-4 p-4'>
                 <label
@@ -88,6 +98,12 @@ const Newsletter: React.FC = function () {
                 <SubmitButton />
               </div>
             </div>
+            <p
+              role='status'
+              className='text-center text-lg'
+            >
+              {result && resultMessages[result]}
+            </p>
           </form>
         </div>
       </div>
