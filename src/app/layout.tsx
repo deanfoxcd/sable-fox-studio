@@ -3,6 +3,7 @@ import { ThemeModeScript } from 'flowbite-react';
 import { Cormorant_Garamond } from 'next/font/google';
 
 import './globals.css';
+import { siteUrl } from './_lib/site';
 import BackgroundImage from './_components/backgroundImg';
 import FloatingCartWrapper from './_components/FloatingCartWrapper';
 import Header from './_components/header';
@@ -18,8 +19,13 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: 'Sable Fox Studio',
-  description: 'Website for Sable Fox Studio',
+  metadataBase: new URL(siteUrl),
+  title: { default: 'Sable Fox Studio', template: '%s | Sable Fox Studio' },
+  description:
+    'Nostalgic fine art by Isabelle Fox that honors the beauty of nature.',
+  // Each page's own title and description fill in the rest of its preview
+  openGraph: { siteName: 'Sable Fox Studio', type: 'website' },
+  twitter: { card: 'summary_large_image' },
 };
 
 export default function RootLayout({
