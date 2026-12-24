@@ -1,9 +1,9 @@
 'use server';
 
-import { supabase } from '../utils/supabase/client';
 import { submitSignup, type SignupResult } from './signup';
+import { signupAdapters } from './signupAdapters';
 
-export async function save(
+export async function subscribe(
   _previous: SignupResult | null,
   formData: FormData
 ): Promise<SignupResult> {
@@ -13,11 +13,5 @@ export async function save(
     email: String(formData.get('email') ?? ''),
   };
 
-  return submitSignup(signup, {
-    async addSubscriber(subscriber) {
-      const { error } = await supabase.from('subscribers').insert([subscriber]);
-      if (error) console.log(error);
-      return { error };
-    },
-  });
+  return submitSignup(signup, signupAdapters);
 }

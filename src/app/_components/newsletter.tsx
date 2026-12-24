@@ -5,8 +5,8 @@ import { useActionState, useState } from 'react';
 import { useFormStatus } from 'react-dom';
 
 import { customTheme } from '../styles/themes';
-import { save } from '../_lib/newsletterActions';
-import type { SignupResult } from '../_lib/signup';
+import { subscribe } from '../_lib/newsletterActions';
+import type { Signup, SignupResult } from '../_lib/signup';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -32,7 +32,7 @@ const resultMessages: Record<SignupResult, string> = {
   failed: 'Sorry, we could not sign you up. Please try again.',
 };
 
-const emptyFields = { firstName: '', lastName: '', email: '' };
+const emptyFields: Signup = { firstName: '', lastName: '', email: '' };
 
 const Newsletter: React.FC = function () {
   // Controlled, so the form reset after an action keeps what was typed
@@ -42,7 +42,7 @@ const Newsletter: React.FC = function () {
     async (previous: SignupResult | null, formData: FormData) => {
       let outcome: SignupResult;
       try {
-        outcome = await save(previous, formData);
+        outcome = await subscribe(previous, formData);
       } catch {
         // The request itself failed, e.g. the visitor is offline
         outcome = 'failed';
