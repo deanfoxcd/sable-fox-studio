@@ -10,7 +10,6 @@ import Header from './_components/header';
 import Navbar from './_components/navbar';
 import QueryProviderWrapper from './providers/QueryProvider';
 import { FooterComponent } from './_components/footer';
-import { GoogleReCaptchaProvider } from 'react-google-recaptcha-v3';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
