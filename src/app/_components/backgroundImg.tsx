@@ -1,23 +1,33 @@
 'use client';
 
-import Image from 'next/image';
+import Image, { type StaticImageData } from 'next/image';
 import { usePathname } from 'next/navigation';
 
-const backgroundMap: Record<string, string> = {
-  '/': '/images/homepage-bg.jpg',
-  '/shop': '/images/admin-bg.jpeg',
-  '/shop/*': '/images/product-page copy.jpg',
-  '/portfolio': '/images/portfolio.jpeg',
-  '/commissions': '/images/commissions-bg.jpeg',
-  '/journal': '/images/journal.jpg',
-  '/about': '/images/homepage-bg.jpg',
-  '/inquire': '/images/inquire.jpeg',
-  '/cart': '/images/black.jpg',
-  '/login': '/images/commissions-bg.jpeg',
-  '/admin/products': '/images/black.jpg',
-  '/admin/products/*': '/images/black.jpg',
-  '/admin/edit-product/*': '/images/black.jpg',
-  '/admin/journal/add-entry': '/images/black.jpg',
+// Imported, not linked by path, so Next.js makes a blurred preview of each
+import home from '../../../public/images/homepage-bg.jpg';
+import shop from '../../../public/images/admin-bg.jpeg';
+import product from '../../../public/images/product-page copy.jpg';
+import portfolio from '../../../public/images/portfolio.jpeg';
+import commissions from '../../../public/images/commissions-bg.jpeg';
+import journal from '../../../public/images/journal.jpg';
+import inquire from '../../../public/images/inquire.jpeg';
+import black from '../../../public/images/black.jpg';
+
+const backgroundMap: Record<string, StaticImageData> = {
+  '/': home,
+  '/shop': shop,
+  '/shop/*': product,
+  '/portfolio': portfolio,
+  '/commissions': commissions,
+  '/journal': journal,
+  '/about': home,
+  '/inquire': inquire,
+  '/cart': black,
+  '/login': commissions,
+  '/admin/products': black,
+  '/admin/products/*': black,
+  '/admin/edit-product/*': black,
+  '/admin/journal/add-entry': black,
 };
 
 export default function BackgroundImage() {
@@ -34,15 +44,20 @@ export default function BackgroundImage() {
       }
     }
   }
-  if (!bg) bg = '/images/black.jpg';
+  if (!bg) bg = black;
 
   return (
     <div
-      className='fixed inset-0 -z-10'
+      // Dark, so the moment before a new picture appears isn't a white flash
+      className='fixed inset-0 -z-10 bg-neutral-900'
       aria-hidden='true'
     >
       <Image
+        // A new element per picture: a reused one keeps showing the old
+        // picture until the new one has downloaded
+        key={bg.src}
         src={bg}
+        placeholder='blur'
         alt=''
         fill
         priority
