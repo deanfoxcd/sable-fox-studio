@@ -13,5 +13,9 @@ export async function subscribe(
     email: String(formData.get('email') ?? ''),
   };
 
-  return submitSignup(signup, signupAdapters);
+  return submitSignup(
+    signup,
+    String(formData.get('recaptchaToken') ?? ''),
+    signupAdapters
+  );
 }

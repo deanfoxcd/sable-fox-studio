@@ -1,9 +1,10 @@
 'use client';
 
 import { Button } from 'flowbite-react';
-import { useActionState, useState } from 'react';
+import { useActionState, useRef, useState } from 'react';
 import { useFormStatus } from 'react-dom';
 
+import Recaptcha, { type RecaptchaHandle } from './recaptcha';
 import { customTheme } from '../styles/themes';
 import { subscribe } from '../_lib/newsletterActions';
 import type { Signup, SignupResult } from '../_lib/signup';
@@ -26,7 +27,11 @@ function SubmitButton() {
 const inputStyle =
   'bg-white text-black p-3 border-1 border-[var(--main-brown)] rounded-lg focus:border-2 focus:border-[var(--main-brown)] focus:ring-1 focus:ring-[var(--main-brown)] outline-none';
 
-const resultMessages: Record<SignupResult, string> = {
+type Outcome = SignupResult | 'missing-captcha';
+
+const resultMessages: Record<Outcome, string> = {
+  'missing-captcha': 'Please complete the reCAPTCHA.',
+  'captcha-rejected': 'The reCAPTCHA check failed. Please try again.',
   subscribed: 'Thanks for joining! You are on the list.',
   'already-subscribed': 'That email is already subscribed.',
   failed: 'Sorry, we could not sign you up. Please try again.',
@@ -38,16 +43,25 @@ const Newsletter: React.FC = function () {
   // Controlled, so the form reset after an action keeps what was typed
   const [fields, setFields] = useState(emptyFields);
 
+  const captcha = useRef<RecaptchaHandle>(null);
+
   const [result, formAction] = useActionState(
-    async (previous: SignupResult | null, formData: FormData) => {
+    async (_previous: Outcome | null, formData: FormData): Promise<Outcome> => {
+      const token = captcha.current?.getToken();
+      if (!token) return 'missing-captcha';
+      formData.set('recaptchaToken', token);
+
       let outcome: SignupResult;
       try {
-        outcome = await subscribe(previous, formData);
+        outcome = await subscribe(null, formData);
       } catch {
         // The request itself failed, e.g. the visitor is offline
         outcome = 'failed';
       }
-      if (outcome !== 'failed') setFields(emptyFields);
+      captcha.current?.reset();
+      if (outcome === 'subscribed' || outcome === 'already-subscribed') {
+        setFields(emptyFields);
+      }
       return outcome;
     },
     null
@@ -122,6 +136,10 @@ const Newsletter: React.FC = function () {
                   required
                 />
               </div>
+              <Recaptcha
+                ref={captcha}
+                className='mx-auto mt-4'
+              />
               <div className='flex justify-center items-center mt-4'>
                 <SubmitButton />
               </div>

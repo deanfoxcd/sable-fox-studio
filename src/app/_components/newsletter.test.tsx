@@ -6,13 +6,22 @@ import {
   screen,
   waitFor,
 } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import Newsletter from './newsletter';
 import { subscribe } from '../_lib/newsletterActions';
 
 // The server action is the network boundary
 vi.mock('../_lib/newsletterActions', () => ({ subscribe: vi.fn() }));
+
+// The captcha widget is Google's
+const getResponse = vi.fn<() => string>();
+const reset = vi.fn();
+
+beforeEach(() => {
+  getResponse.mockReturnValue('token-123');
+  vi.stubGlobal('grecaptcha', { getResponse, reset, render: () => 7 });
+});
 
 const input = (placeholder: string) =>
   screen.getByPlaceholderText<HTMLInputElement>(placeholder);
@@ -33,6 +42,7 @@ async function signUp() {
 afterEach(() => {
   cleanup();
   vi.resetAllMocks();
+  vi.unstubAllGlobals();
 });
 
 describe('Newsletter', () => {
@@ -66,6 +76,24 @@ describe('Newsletter', () => {
     expect(await signUp()).toBe(
       'Sorry, we could not sign you up. Please try again.'
     );
+    expect(input('Email address').value).toBe('ada@example.com');
+  });
+
+  it('sends its own captcha token, then asks for a new one', async () => {
+    vi.mocked(subscribe).mockResolvedValue('subscribed');
+    await signUp();
+
+    const formData = vi.mocked(subscribe).mock.calls[0][1];
+    expect(formData.get('recaptchaToken')).toBe('token-123');
+    expect(getResponse).toHaveBeenCalledWith(7);
+    expect(reset).toHaveBeenCalledWith(7);
+  });
+
+  it('asks for the captcha before signing up', async () => {
+    getResponse.mockReturnValue('');
+
+    expect(await signUp()).toBe('Please complete the reCAPTCHA.');
+    expect(subscribe).not.toHaveBeenCalled();
     expect(input('Email address').value).toBe('ada@example.com');
   });
 });

@@ -2,8 +2,9 @@
 
 import Image from 'next/image';
 import { Button } from 'flowbite-react';
-import { useState, useEffect, useId } from 'react';
+import { useRef, useState } from 'react';
 
+import Recaptcha, { type RecaptchaHandle } from './recaptcha';
 import { customTheme } from '../styles/themes';
 
 const statusMessages = {
@@ -11,13 +12,6 @@ const statusMessages = {
   failed: 'Sorry, your message could not be sent. Please try again.',
   'missing-captcha': 'Please complete the reCAPTCHA.',
 };
-
-// Clears the widget so the visitor can get a new token
-function resetCaptcha() {
-  (
-    window as unknown as { grecaptcha?: { reset: () => void } }
-  ).grecaptcha?.reset();
-}
 
 const ContactForm: React.FC = function () {
   const [formData, setFormData] = useState({
@@ -38,51 +32,7 @@ const ContactForm: React.FC = function () {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  // useId gives the server and browser the same ID for the widget container
-  const recaptchaId = `recaptcha-widget-${useId()}`;
-
-  useEffect(() => {
-    // Remove any previous widget
-    const widgetContainer = document.getElementById(recaptchaId);
-    if (widgetContainer) widgetContainer.innerHTML = '';
-
-    // Type for grecaptcha
-    type Grecaptcha = {
-      render: (container: string, params: { sitekey: string }) => void;
-    };
-    function renderWidget() {
-      const grecaptcha = (window as unknown as { grecaptcha?: Grecaptcha }).grecaptcha;
-      if (grecaptcha && widgetContainer && widgetContainer.childNodes.length === 0) {
-        grecaptcha.render(recaptchaId, {
-          sitekey: process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!,
-        });
-      }
-    }
-
-    // Ensure script is present
-    if (!document.getElementById('recaptcha-script')) {
-      const script = document.createElement('script');
-      script.id = 'recaptcha-script';
-      script.src = 'https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoadCallback&render=explicit';
-      script.async = true;
-      script.defer = true;
-      document.body.appendChild(script);
-      (window as unknown as { onRecaptchaLoadCallback?: () => void }).onRecaptchaLoadCallback = renderWidget;
-    } else {
-      renderWidget();
-    }
-
-    // Cleanup: Remove script and widget on unmount
-    return () => {
-      window.removeEventListener('online', resetCaptcha);
-      const script = document.getElementById('recaptcha-script');
-      if (script && script.parentNode) {
-        script.parentNode.removeChild(script);
-      }
-      const widget = document.getElementById(recaptchaId);
-      if (widget) widget.innerHTML = '';
-    };
-  }, [recaptchaId]);
+  const captcha = useRef<RecaptchaHandle>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -90,9 +40,7 @@ const ContactForm: React.FC = function () {
     setStatus(null);
     setAttempt((count) => count + 1);
 
-    const token = (
-      window as unknown as { grecaptcha?: { getResponse: () => string } }
-    ).grecaptcha?.getResponse();
+    const token = captcha.current?.getToken();
     if (!token) {
       setStatus('missing-captcha');
       setIsSubmitting(false);
@@ -122,12 +70,7 @@ const ContactForm: React.FC = function () {
       setStatus('failed');
     } finally {
       setIsSubmitting(false);
-      // Resetting offline would replace the widget with a broken frame
-      if (navigator.onLine) {
-        resetCaptcha();
-      } else {
-        window.addEventListener('online', resetCaptcha, { once: true });
-      }
+      captcha.current?.reset();
     }
   };
 
@@ -266,11 +209,7 @@ const ContactForm: React.FC = function () {
                   onChange={handleChange}
                 ></textarea>
               </div>
-              {/* The widget is a cross-origin iframe, so round it by clipping the wrapper */}
-              <div
-                id={recaptchaId}
-                className='w-fit [clip-path:inset(2px_round_10px)] [zoom:0.85]'
-              />
+              <Recaptcha ref={captcha} />
               <Button
                 theme={customTheme.button}
                 color='alternative'
