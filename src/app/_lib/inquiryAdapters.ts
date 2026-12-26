@@ -1,16 +1,11 @@
 import nodemailer from 'nodemailer';
 
 import type { InquiryDeps } from './inquiry';
+import { verifyCaptcha } from './verifyCaptcha';
 
 /** Google reCAPTCHA and Gmail, configured from the environment. */
 export const inquiryAdapters: InquiryDeps = {
-  async verifyCaptcha(token) {
-    const secretKey = process.env.RECAPTCHA_SECRET_KEY;
-    const verificationUrl = `https://www.google.com/recaptcha/api/siteverify?secret=${secretKey}&response=${token}`;
-    const response = await fetch(verificationUrl, { method: 'POST' });
-    const data = await response.json();
-    return Boolean(data.success);
-  },
+  verifyCaptcha,
 
   async sendMail(email) {
     const transporter = nodemailer.createTransport({
