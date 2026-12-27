@@ -1,12 +1,12 @@
 import Image from 'next/image';
 
+import type { PortfolioImage } from '../types';
+
 const PortfolioImageModal = ({
-  imageName,
-  alt,
+  image,
   onClose,
 }: {
-  imageName: string;
-  alt: string;
+  image: PortfolioImage;
   onClose: () => void;
 }) => {
   return (
@@ -15,10 +15,10 @@ const PortfolioImageModal = ({
       onClick={onClose}
     >
       <Image
-        src={imageName}
-        alt={alt}
+        src={image.image_url}
+        alt={image.alt}
         width={1200}
-        height={800}
+        height={Math.round((1200 * image.height) / image.width)}
         style={{
           maxHeight: '90vh',
           maxWidth: '90vw',

@@ -19,3 +19,11 @@ export interface JournalEntry {
   title: string;
   content: string;
 }
+
+export interface PortfolioImage {
+  id: number;
+  image_url: string;
+  alt: string;
+  width: number;
+  height: number;
+}

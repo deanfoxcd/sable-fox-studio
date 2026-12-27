@@ -28,6 +28,7 @@ const backgroundMap: Record<string, StaticImageData> = {
   '/admin/products/*': black,
   '/admin/edit-product/*': black,
   '/admin/journal/add-entry': black,
+  '/admin/portfolio': black,
 };
 
 export default function BackgroundImage() {
