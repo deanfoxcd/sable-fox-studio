@@ -9,10 +9,14 @@ import {
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import ForgotPasswordForm from './forgotPasswordForm';
+import LoginForm from './loginForm';
+import LogOutButton from './logOutButton';
 import UpdatePasswordForm from './updatePasswordForm';
+import { login, logOut } from '../_lib/authActions';
 import { sendResetEmail, updatePassword } from '../_lib/passwordActions';
 
 // The server actions are the network boundary
+vi.mock('../_lib/authActions', () => ({ login: vi.fn(), logOut: vi.fn() }));
 vi.mock('../_lib/passwordActions', () => ({
   sendResetEmail: vi.fn(),
   updatePassword: vi.fn(),
@@ -34,7 +38,27 @@ async function submit(button: string) {
   return screen.getByRole('status').textContent;
 }
 
-describe('password forms when the request never arrives', () => {
+describe('auth forms when the request never arrives', () => {
+  it('says the sign-in could not be completed', async () => {
+    vi.mocked(login).mockRejectedValue(new Error('offline'));
+    render(<LoginForm />);
+    type('Email', 'ada@example.com');
+    type('Password', 'made-up-password');
+
+    expect(await submit('Sign In')).toBe(
+      'Sorry, we could not sign you in. Please try again.'
+    );
+  });
+
+  it('says the sign-out could not be completed', async () => {
+    vi.mocked(logOut).mockRejectedValue(new Error('offline'));
+    render(<LogOutButton />);
+
+    expect(await submit('Log Out')).toBe(
+      'Sorry, we could not sign you out. Please try again.'
+    );
+  });
+
   it('says the reset email could not be sent', async () => {
     vi.mocked(sendResetEmail).mockRejectedValue(new Error('offline'));
     render(<ForgotPasswordForm />);
@@ -54,5 +78,14 @@ describe('password forms when the request never arrives', () => {
     expect(await submit('Save password')).toBe(
       'Sorry, we could not save your password. Please try again.'
     );
+  });
+});
+
+describe('login form', () => {
+  it('does not send blank fields', () => {
+    render(<LoginForm />);
+    fireEvent.click(screen.getByRole('button', { name: 'Sign In' }));
+
+    expect(login).not.toHaveBeenCalled();
   });
 });

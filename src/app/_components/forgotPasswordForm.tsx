@@ -6,6 +6,7 @@ import { useActionState, useState } from 'react';
 
 import { sendResetEmail } from '../_lib/passwordActions';
 import type { ResetResult } from '../_lib/passwordReset';
+import { orFailed } from '../_lib/orFailed';
 import { inputStyle } from '../styles/formStyles';
 import { customTheme } from '../styles/themes';
 
@@ -19,14 +20,8 @@ export default function ForgotPasswordForm() {
   // Controlled, so the form reset after an action keeps what was typed
   const [email, setEmail] = useState('');
   const [result, formAction, pending] = useActionState(
-    async (_previous: ResetResult | null, formData: FormData) => {
-      try {
-        return await sendResetEmail(null, formData);
-      } catch {
-        // The request itself failed, e.g. the visitor is offline
-        return 'failed';
-      }
-    },
+    async (_previous: ResetResult | null, formData: FormData) =>
+      orFailed(() => sendResetEmail(null, formData)),
     null
   );
 

@@ -1,27 +1,33 @@
 'use client';
 
 import { Button } from 'flowbite-react';
-import { redirect } from 'next/navigation';
+import { useActionState } from 'react';
 
 import { logOut } from '../_lib/authActions';
+import { orFailed } from '../_lib/orFailed';
 import { customTheme } from '../styles/themes';
 
 const LogOutButton: React.FC = function () {
-  function handleLogOut() {
-    logOut();
-    redirect('/');
-  }
+  const [result, formAction, pending] = useActionState(
+    async () => orFailed(() => logOut()),
+    null
+  );
+
   return (
-    <div>
+    <form action={formAction}>
       <Button
-        onClick={handleLogOut}
         color='alternative'
         theme={customTheme.button}
         pill
+        disabled={pending}
+        type='submit'
       >
         Log Out
       </Button>
-    </div>
+      <p role='status'>
+        {result && 'Sorry, we could not sign you out. Please try again.'}
+      </p>
+    </form>
   );
 };
 
