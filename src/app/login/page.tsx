@@ -1,13 +1,9 @@
-import { Button } from 'flowbite-react';
-import Link from 'next/link';
-
+import LoginForm from '../_components/loginForm';
 import ViewProductsButton from '../_components/viewProductsButton';
-import { login } from '@/app/_lib/authActions';
-import { inputStyle } from '../styles/formStyles';
-import { customTheme } from '../styles/themes';
-import { supabase } from '../utils/supabase/client';
+import { createClient } from '../utils/supabase/server';
 
 const Login: React.FC = async function () {
+  const supabase = await createClient();
   const user = await supabase.auth.getUser();
 
   if (user.data.user)
@@ -24,59 +20,7 @@ const Login: React.FC = async function () {
         <div className='flex flex-1 items-center justify-center px-6 py-8 lg:py-0'>
           <div className='w-full rounded-lg md:mt-20 sm:max-w-md xl:p-0 '>
             <div className='p-4 pt-0'>
-              <form
-                className='space-y-4 md:space-y-6'
-                action='#'
-              >
-                <div>
-                  <label
-                    htmlFor='email'
-                    className='block mb-2 text-xl font-medium text-white'
-                  >
-                    Email
-                  </label>
-                  <input
-                    type='text'
-                    name='email'
-                    id='email'
-                    className={[inputStyle, 'w-full'].join(' ')}
-                    placeholder='Email Address'
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor='password'
-                    className='block mb-2 text-xl font-medium text-white'
-                  >
-                    Password
-                  </label>
-                  <input
-                    type='password'
-                    name='password'
-                    id='password'
-                    placeholder='Password'
-                    className={[inputStyle, 'w-full'].join(' ')}
-                  />
-                </div>
-                <div className='flex items-center justify-between'>
-                  <Link
-                    href='/forgot-password'
-                    className='text-sm font-medium hover:underline text-white'
-                  >
-                    Forgot password?
-                  </Link>
-                </div>
-                <Button
-                  theme={customTheme.button}
-                  color='alternative'
-                  pill
-                  className='w-full !text-llg'
-                  formAction={login}
-                  type='submit'
-                >
-                  Sign In
-                </Button>
-              </form>
+              <LoginForm />
             </div>
           </div>
         </div>

@@ -9,6 +9,7 @@ import {
   MIN_PASSWORD_LENGTH,
   type PasswordResult,
 } from '../_lib/passwordReset';
+import { orFailed } from '../_lib/orFailed';
 import { inputStyle } from '../styles/formStyles';
 import { customTheme } from '../styles/themes';
 
@@ -30,14 +31,8 @@ export default function UpdatePasswordForm({ email }: { email?: string }) {
   // Controlled, so the form reset after an action keeps what was typed
   const [values, setValues] = useState({ password: '', confirmation: '' });
   const [result, formAction, pending] = useActionState(
-    async (_previous: PasswordResult | null, formData: FormData) => {
-      try {
-        return await updatePassword(null, formData);
-      } catch {
-        // The request itself failed, e.g. the visitor is offline
-        return 'failed';
-      }
-    },
+    async (_previous: PasswordResult | null, formData: FormData) =>
+      orFailed(() => updatePassword(null, formData)),
     null
   );
 
