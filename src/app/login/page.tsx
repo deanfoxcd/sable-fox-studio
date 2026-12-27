@@ -3,13 +3,11 @@ import Link from 'next/link';
 
 import ViewProductsButton from '../_components/viewProductsButton';
 import { login } from '@/app/_lib/authActions';
+import { inputStyle } from '../styles/formStyles';
 import { customTheme } from '../styles/themes';
 import { supabase } from '../utils/supabase/client';
 
 const Login: React.FC = async function () {
-  const inputStyle =
-    'bg-white text-black p-3 border-1 border-[var(--main-brown)] rounded-lg focus:border-2 focus:border-[var(--main-brown)] focus:ring-1 focus:ring-[var(--main-brown)] outline-none';
-
   const user = await supabase.auth.getUser();
 
   if (user.data.user)

@@ -82,6 +82,15 @@ describe('confirmRecovery', () => {
     expect(auth.verifyOtp).not.toHaveBeenCalled();
   });
 
+  it('refuses the link when Supabase cannot be reached', async () => {
+    const offline = async () => {
+      throw new Error('offline');
+    };
+    const auth = { verifyOtp: offline, exchangeCodeForSession: offline };
+
+    expect(await confirmRecovery(params('code=abc'), auth)).toBe(false);
+  });
+
   it('refuses an expired or used link', async () => {
     const auth = {
       verifyOtp: async () => rejected,

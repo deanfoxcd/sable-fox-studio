@@ -5,6 +5,7 @@ import { useActionState, useRef, useState } from 'react';
 import { useFormStatus } from 'react-dom';
 
 import Recaptcha, { type RecaptchaHandle } from './recaptcha';
+import { inputStyle } from '../styles/formStyles';
 import { customTheme } from '../styles/themes';
 import { subscribe } from '../_lib/newsletterActions';
 import type { Signup, SignupResult } from '../_lib/signup';
@@ -23,9 +24,6 @@ function SubmitButton() {
     </Button>
   );
 }
-
-const inputStyle =
-  'bg-white text-black p-3 border-1 border-[var(--main-brown)] rounded-lg focus:border-2 focus:border-[var(--main-brown)] focus:ring-1 focus:ring-[var(--main-brown)] outline-none';
 
 type Outcome = SignupResult | 'missing-captcha';
 

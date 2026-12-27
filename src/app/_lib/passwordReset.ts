@@ -1,6 +1,6 @@
 export const MIN_PASSWORD_LENGTH = 10;
 
-type Outcome = Promise<{ error: { code?: string } | null }>;
+type AuthResponse = Promise<{ error: { code?: string } | null }>;
 
 export type ResetResult = 'sent' | 'missing-email' | 'failed';
 
@@ -21,7 +21,7 @@ export async function requestReset(
     resetPasswordForEmail: (
       email: string,
       options: { redirectTo: string }
-    ) => Outcome;
+    ) => AuthResponse;
   }
 ): Promise<ResetResult> {
   const address = email.trim();
@@ -42,24 +42,28 @@ export async function requestReset(
 export async function confirmRecovery(
   params: URLSearchParams,
   auth: {
-    verifyOtp: (otp: { token_hash: string; type: 'recovery' }) => Outcome;
-    exchangeCodeForSession: (code: string) => Outcome;
+    verifyOtp: (otp: { token_hash: string; type: 'recovery' }) => AuthResponse;
+    exchangeCodeForSession: (code: string) => AuthResponse;
   }
 ): Promise<boolean> {
-  const tokenHash = params.get('token_hash');
-  if (tokenHash) {
-    if (params.get('type') !== 'recovery') return false;
-    const { error } = await auth.verifyOtp({
-      token_hash: tokenHash,
-      type: 'recovery',
-    });
-    return !error;
-  }
+  try {
+    const tokenHash = params.get('token_hash');
+    if (tokenHash) {
+      if (params.get('type') !== 'recovery') return false;
+      const { error } = await auth.verifyOtp({
+        token_hash: tokenHash,
+        type: 'recovery',
+      });
+      return !error;
+    }
 
-  const code = params.get('code');
-  if (!code) return false;
-  const { error } = await auth.exchangeCodeForSession(code);
-  return !error;
+    const code = params.get('code');
+    if (!code) return false;
+    const { error } = await auth.exchangeCodeForSession(code);
+    return !error;
+  } catch {
+    return false;
+  }
 }
 
 /** Sets a new password for whoever is signed in. */
@@ -68,7 +72,7 @@ export async function changePassword(
   confirmation: string,
   auth: {
     getUser: () => Promise<{ data: { user: object | null } }>;
-    updateUser: (changes: { password: string }) => Outcome;
+    updateUser: (changes: { password: string }) => AuthResponse;
   }
 ): Promise<PasswordResult> {
   if (password.length < MIN_PASSWORD_LENGTH) return 'too-short';
