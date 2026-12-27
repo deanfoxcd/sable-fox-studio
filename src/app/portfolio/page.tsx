@@ -1,17 +1,22 @@
-'use client';
+import { createClient } from '@supabase/supabase-js';
 
-import dynamic from 'next/dynamic';
+import PortfolioGallery from '../_components/portfolioGallery';
+import { getPortfolioImages } from '../_lib/portfolio';
 
-const Masonary = dynamic(() => import('../_components/masonary'), {
-  ssr: false,
-});
+// Admin changes refresh the page at once. This catches edits made elsewhere.
+export const revalidate = 3600;
 
-const Portfolio: React.FC = function () {
+export default async function Portfolio() {
+  // No cookies, so the page can be built once and served to everyone
+  const supabase = createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_KEY!
+  );
+  const images = await getPortfolioImages(supabase);
+
   return (
     <div className='min-h-screen m-4 sm:m-6 md:m-10'>
-      <Masonary />
+      <PortfolioGallery images={images} />
     </div>
   );
-};
-
-export default Portfolio;
+}

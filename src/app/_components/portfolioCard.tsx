@@ -3,13 +3,13 @@
 import { Card } from 'flowbite-react';
 import Image from 'next/image';
 
+import type { PortfolioImage } from '../types';
+
 const PortfolioCard = ({
-  imageName,
-  alt,
+  image,
   onImageClick,
 }: {
-  imageName: string;
-  alt: string;
+  image: PortfolioImage;
   onImageClick: () => void;
 }) => {
   return (
@@ -18,10 +18,11 @@ const PortfolioCard = ({
         <div className='block w-full h-full'>
           <div className='w-full cursor-pointer'>
             <Image
-              src={imageName}
-              alt={alt}
+              src={image.image_url}
+              alt={image.alt}
+              // The real shape, so the space is held while the picture loads
               width={350}
-              height={350}
+              height={Math.round((350 * image.height) / image.width)}
               style={{
                 objectFit: 'contain',
                 objectPosition: 'center',
@@ -29,7 +30,6 @@ const PortfolioCard = ({
                 height: 'auto',
                 display: 'block',
               }}
-              priority={true}
               onClick={onImageClick}
             />
           </div>
