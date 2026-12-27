@@ -1,4 +1,5 @@
 import { Button } from 'flowbite-react';
+import Link from 'next/link';
 
 import ViewProductsButton from '../_components/viewProductsButton';
 import { login } from '@/app/_lib/authActions';
@@ -60,12 +61,12 @@ const Login: React.FC = async function () {
                   />
                 </div>
                 <div className='flex items-center justify-between'>
-                  <a
-                    href='#'
+                  <Link
+                    href='/forgot-password'
                     className='text-sm font-medium hover:underline text-white'
                   >
                     Forgot password?
-                  </a>
+                  </Link>
                 </div>
                 <Button
                   theme={customTheme.button}
