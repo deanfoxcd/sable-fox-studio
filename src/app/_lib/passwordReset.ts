@@ -1,5 +1,9 @@
 export const MIN_PASSWORD_LENGTH = 10;
 
+/** Where a visitor goes when a reset link or its session is no longer good. */
+export const LINK_ERROR = 'link';
+export const LINK_ERROR_PATH = `/forgot-password?error=${LINK_ERROR}`;
+
 type AuthResponse = Promise<{ error: { code?: string } | null }>;
 
 export type ResetResult = 'sent' | 'missing-email' | 'failed';

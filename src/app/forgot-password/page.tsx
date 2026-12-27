@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import ForgotPasswordForm from '../_components/forgotPasswordForm';
+import { LINK_ERROR } from '../_lib/passwordReset';
 
 export const metadata: Metadata = {
   title: 'Reset password',
@@ -16,7 +17,7 @@ export default async function ForgotPassword({
 
   return (
     <section className='min-h-screen mx-auto mt-10 w-full max-w-md px-6 text-white'>
-      {error === 'link' && (
+      {error === LINK_ERROR && (
         <p
           role='alert'
           className='mb-6 text-lg'
