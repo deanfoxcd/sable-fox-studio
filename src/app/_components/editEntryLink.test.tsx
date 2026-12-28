@@ -1,36 +1,37 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import EditEntryLink from './editEntryLink';
 
 let user: { app_metadata: Record<string, unknown> } | null;
 
+vi.mock('next/navigation', () => ({ usePathname: () => '/journal' }));
 vi.mock('../utils/supabase/client', () => ({
   supabase: {
     auth: {
-      onAuthStateChange: (callback: (e: string, s: unknown) => void) => {
-        callback('INITIAL_SESSION', user ? { user } : null);
-        return { data: { subscription: { unsubscribe: () => {} } } };
-      },
+      getSession: async () => ({ data: { session: user ? { user } : null } }),
     },
   },
 }));
 
 afterEach(cleanup);
 
-const show = () =>
+const show = async () => {
   render(
     <EditEntryLink
       id={3}
       title='Snow day'
     />
   );
+  // Lets the session arrive, or a hidden icon would prove nothing
+  await act(async () => {});
+};
 
 describe('edit icon on a journal entry', () => {
-  it('links an admin to the editor', () => {
+  it('links an admin to the editor', async () => {
     user = { app_metadata: { role: 'admin' } };
-    show();
+    await show();
     expect(screen.getByRole('link').getAttribute('href')).toBe(
       '/admin/journal/3/edit'
     );
@@ -39,9 +40,9 @@ describe('edit icon on a journal entry', () => {
   it.each([
     ['a visitor', null],
     ['a signed-in non-admin', { app_metadata: {} }],
-  ])('shows nothing to %s', (_who, signedIn) => {
+  ])('shows nothing to %s', async (_who, signedIn) => {
     user = signedIn;
-    show();
+    await show();
     expect(screen.queryByRole('link')).toBeNull();
   });
 });

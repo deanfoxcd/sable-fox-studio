@@ -14,14 +14,18 @@ import {
   BsPinterest,
 } from 'react-icons/bs';
 
+import { useIsAdmin } from '../hooks/useIsAdmin';
+
 export const FooterComponent: React.FC = function () {
+  const admin = useIsAdmin();
+
   return (
     <Footer>
       <div className='w-full bg-[#E5E0DA]'>
         <div className='grid w-full justify-center sm:flex sm:justify-center md:flex md:grid-cols-1'>
           <div>
             <Link
-              href='/login'
+              href={admin ? '/admin' : '/login'}
               className='hover:cursor-default'
             >
               <FooterBrand
