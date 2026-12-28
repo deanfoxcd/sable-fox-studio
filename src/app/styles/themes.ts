@@ -76,36 +76,4 @@ export const customTheme = createTheme({
       title: 'sr-only',
     },
   },
-
-  accordion: {
-    root: {
-      base: 'divide-y divide-white border-none bg-transparent',
-      flush: {
-        off: '!border-none',
-        on: '!border-none',
-      },
-    },
-    content: {
-      base: 'p-5 !bg-transparent !text-white text-xl',
-    },
-    title: {
-      arrow: {
-        base: 'h-6 w-6 shrink-0',
-        open: {
-          off: '!bg-transparent',
-          on: 'rotate-180',
-        },
-      },
-      base: 'flex w-full items-center justify-between p-5 text-left font-medium !bg-transparent !text-white text-2xl',
-      flush: {
-        off: 'hover:bg-gray-100 focus:ring-none focus:ring-0 hover:bg-gray-800 focus:ring-gray-800',
-        on: 'bg-transparent bg-transparent',
-      },
-      heading: '!focus:ring-none !focus:ring-offset-0',
-      open: {
-        off: '',
-        on: '!focus:ring-none !focus:ring-offset-0',
-      },
-    },
-  },
 });

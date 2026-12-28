@@ -6,6 +6,8 @@
   --background: #ffffff;
   --foreground: #171717;
   --main-brown: #61534c;
+  /* For text that must stay readable on a coloured page */
+  --dark-brown: #3d332e;
 }
 
 @theme inline {
@@ -72,31 +74,3 @@ body {
 .journal-content hr {
   margin: 1em 0;
 }
-
-/* Force About accordion to always be transparent with white text/dividers in dark mode */
-/* .dark .accordion,
-.dark .accordion > *,
-.dark .accordion-content,
-.dark .accordion-title {
-  background: transparent !important;
-  color: #fff !important;
-  border-color: #fff !important;
-}
-/* Prevent accordion title hover from changing to dark grey */
-/* Stronger override for accordion title hover */
-/* .accordion-title:hover,
-.dark .accordion-title:hover,
-.accordion .accordion-title:hover,
-.dark .accordion .accordion-title:hover,
-.accordion-title[aria-expanded='true']:hover,
-.dark .accordion-title[aria-expanded='true']:hover {
-  background: transparent !important;
-} */
-
-/* Ultimate override for any accordion title hover background */
-/* [class*='accordion-title']:hover,
-.dark [class*='accordion-title']:hover,
-[class*='accordion-title'][aria-expanded='true']:hover,
-.dark [class*='accordion-title'][aria-expanded='true']:hover {
-  background: transparent !important;
-} */
