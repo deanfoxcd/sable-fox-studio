@@ -1,5 +1,5 @@
 import LoginForm from '../_components/loginForm';
-import ViewProductsButton from '../_components/viewProductsButton';
+import StudioAdminButton from '../_components/studioAdminButton';
 import { createClient } from '../utils/supabase/server';
 
 const Login: React.FC = async function () {
@@ -10,7 +10,7 @@ const Login: React.FC = async function () {
     return (
       <div className='text-white flex flex-col gap-5 items-center justify-center mt-20 text-4xl'>
         <p>You are already logged in</p>
-        <ViewProductsButton />
+        <StudioAdminButton />
       </div>
     );
 

@@ -24,6 +24,8 @@ const backgroundMap: Record<string, StaticImageData> = {
   '/inquire': inquire,
   '/cart': black,
   '/login': commissions,
+  '/admin': black,
+  '/admin/journal': black,
   '/admin/products': black,
   '/admin/products/*': black,
   '/admin/edit-product/*': black,

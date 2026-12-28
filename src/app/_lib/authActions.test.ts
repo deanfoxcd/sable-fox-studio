@@ -33,7 +33,7 @@ describe('login', () => {
   });
 
   it('goes to the admin after a successful sign-in', async () => {
-    await expect(attempt()).rejects.toThrow('redirect:/admin/products');
+    await expect(attempt()).rejects.toThrow(/redirect:\/admin$/);
   });
 
   it('reports a wrong email or password', async () => {

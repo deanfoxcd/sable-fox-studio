@@ -1,24 +1,25 @@
 'use client';
 
 import { Button } from 'flowbite-react';
-import { redirect } from 'next/navigation';
+import Link from 'next/link';
 
 import { customTheme } from '../styles/themes';
 
-const ViewProductsButton: React.FC = function () {
+const StudioAdminButton: React.FC = function () {
   return (
     <div>
       <Button
+        as={Link}
+        href='/admin'
         theme={customTheme.button}
         color='alternative'
         pill
-        onClick={() => redirect('/admin/products')}
         className='p-6'
       >
-        View Products
+        Go to studio admin
       </Button>
     </div>
   );
 };
 
-export default ViewProductsButton;
+export default StudioAdminButton;
