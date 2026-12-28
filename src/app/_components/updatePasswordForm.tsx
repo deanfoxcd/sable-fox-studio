@@ -41,7 +41,7 @@ export default function UpdatePasswordForm({ email }: { email?: string }) {
       <div className='flex flex-col items-center gap-5 text-2xl'>
         <p role='status'>Your password has been changed.</p>
         <Link
-          href='/admin/products'
+          href='/admin'
           className='text-lg hover:underline'
         >
           Continue to the studio admin

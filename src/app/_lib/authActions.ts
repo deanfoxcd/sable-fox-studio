@@ -29,8 +29,8 @@ export async function login(
     return 'failed';
   }
 
-  revalidatePath('/admin/products', 'layout');
-  redirect('/admin/products');
+  revalidatePath('/admin', 'layout');
+  redirect('/admin');
 }
 
 export async function logOut(): Promise<'failed'> {
