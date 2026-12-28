@@ -19,7 +19,7 @@ A beautiful, modern website for Sable Fox Studio – a custom art studio in Knox
 - Modern UI powered by React
 - Easy-to-use commission inquiry form
 - Social media integration
-- Journal/blog section for updates (still coming)
+- Journal written from the admin area, with formatting and one picture per entry
 
 ---
 
@@ -63,7 +63,6 @@ To run this project locally:
 
 ## ✅ To Do
 
-- Implement a journal/blog post section (probably using a CMS for the text editor)
 - Implement checkout functionality and payment (probably using Square)
 - Implement dark mode and mobile views styling
 

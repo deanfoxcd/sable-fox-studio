@@ -4,14 +4,13 @@ import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 
 import { Product } from '../types';
-import { requireAdmin } from '../utils/supabase/admin';
+import { adminClient } from '../utils/supabase/adminClient';
 import { createClient } from '../utils/supabase/server';
 
 export async function addProduct(
   product: Omit<Product, 'imageUrl'> & { file: File }
 ) {
-  const supabase = await createClient();
-  await requireAdmin(supabase);
+  const supabase = await adminClient();
   const filePath = `products/${Date.now()}_${product.file.name}`;
 
   const { data, error: storageError } = await supabase.storage
@@ -69,8 +68,7 @@ export async function getProductById(id: number) {
 }
 
 export async function updateProduct(id: number, product: Product) {
-  const supabase = await createClient();
-  await requireAdmin(supabase);
+  const supabase = await adminClient();
 
   const { data, error } = await supabase
     .from('products')
@@ -91,8 +89,7 @@ export async function updateProduct(id: number, product: Product) {
 }
 
 export async function deleteProduct(id: number) {
-  const supabase = await createClient();
-  await requireAdmin(supabase);
+  const supabase = await adminClient();
 
   const { error } = await supabase.from('products').delete().eq('id', id);
 

@@ -3,7 +3,6 @@
 import { Button } from 'flowbite-react';
 import Image from 'next/image';
 import { useState, useTransition } from 'react';
-import { v4 as uuid } from 'uuid';
 
 import { PORTFOLIO_BUCKET } from '../_lib/portfolio';
 import {
@@ -12,31 +11,19 @@ import {
   movePortfolioImage,
   updatePortfolioAlt,
 } from '../_lib/portfolioActions';
-import { resizeImage } from '../_lib/resizeImage';
+import { removeUpload, uploadPhoto } from '../_lib/uploads';
+import { darkInputStyle } from '../styles/formStyles';
 import { customTheme } from '../styles/themes';
 import type { PortfolioImage } from '../types';
 import { supabase } from '../utils/supabase/client';
 
-const inputStyle =
-  'block w-full rounded-lg border border-gray-600 bg-gray-700 p-2.5 text-base text-white placeholder-gray-400';
-
 async function upload(file: File, alt: string) {
-  const resized = await resizeImage(file).catch(() => null);
-  if (!resized)
-    return { error: 'That file could not be read. Try a JPEG or PNG.' };
+  const uploaded = await uploadPhoto(supabase, PORTFOLIO_BUCKET, file);
+  if ('error' in uploaded) return uploaded;
 
-  const { blob, width, height } = resized;
-  const path = `${uuid()}.jpg`;
-  const bucket = supabase.storage.from(PORTFOLIO_BUCKET);
-
-  // Straight to storage: Vercel rejects requests to the site over 4.5 MB
-  const { error } = await bucket.upload(path, blob, {
-    contentType: 'image/jpeg',
-  });
-  if (error) return { error: 'The upload failed. Please try again.' };
-
-  const result = await addPortfolioImage({ path, alt, width, height });
-  if (result.error) await bucket.remove([path]);
+  const result = await addPortfolioImage({ ...uploaded, alt });
+  if (result.error)
+    await removeUpload(supabase, PORTFOLIO_BUCKET, uploaded.path);
   return result;
 }
 
@@ -80,7 +67,7 @@ function UploadForm() {
           type='file'
           accept='image/jpeg,image/png,image/webp'
           required
-          className={`${inputStyle} cursor-pointer`}
+          className={`${darkInputStyle} cursor-pointer`}
           onChange={(e) => setFile(e.target.files?.[0] ?? null)}
         />
       </label>
@@ -91,7 +78,7 @@ function UploadForm() {
           value={alt}
           onChange={(e) => setAlt(e.target.value)}
           required
-          className={inputStyle}
+          className={darkInputStyle}
           placeholder='Painting of a red fox asleep in snow'
         />
         <span className='mt-1 block text-sm text-gray-300'>
@@ -154,7 +141,7 @@ function ImageRow({
         <input
           value={alt}
           onChange={(e) => setAlt(e.target.value)}
-          className={inputStyle}
+          className={darkInputStyle}
           aria-label='Description'
         />
         <div className='flex flex-wrap gap-2'>

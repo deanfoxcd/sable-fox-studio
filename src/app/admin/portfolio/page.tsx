@@ -2,14 +2,12 @@ import type { Metadata } from 'next';
 
 import PortfolioManager from '@/app/_components/portfolioManager';
 import { getPortfolioImages } from '@/app/_lib/portfolio';
-import { requireAdmin } from '@/app/utils/supabase/admin';
-import { createClient } from '@/app/utils/supabase/server';
+import { adminClient } from '@/app/utils/supabase/adminClient';
 
 export const metadata: Metadata = { title: 'Manage portfolio' };
 
 export default async function AdminPortfolioPage() {
-  const supabase = await createClient();
-  await requireAdmin(supabase);
+  const supabase = await adminClient();
   const images = await getPortfolioImages(supabase);
 
   return (

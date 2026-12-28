@@ -20,6 +20,7 @@ const backgroundMap: Record<string, StaticImageData> = {
   '/portfolio': portfolio,
   '/commissions': commissions,
   '/journal': journal,
+  '/journal/*': journal,
   '/about': home,
   '/inquire': inquire,
   '/cart': black,
@@ -29,7 +30,7 @@ const backgroundMap: Record<string, StaticImageData> = {
   '/admin/products': black,
   '/admin/products/*': black,
   '/admin/edit-product/*': black,
-  '/admin/journal/add-entry': black,
+  '/admin/journal/*': black,
   '/admin/portfolio': black,
 };
 
