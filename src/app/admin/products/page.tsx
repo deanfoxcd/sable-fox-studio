@@ -2,13 +2,10 @@ import AddProductButton from '@/app/_components/buttonAddProduct';
 import ProductsListWithModal from '@/app/_components/productsListWithModal';
 import { getProducts } from '@/app/_lib/productActions';
 import { Product } from '@/app/types';
-import { requireAdmin } from '@/app/utils/supabase/admin';
-import { createClient } from '@/app/utils/supabase/server';
+import { adminClient } from '@/app/utils/supabase/adminClient';
 
 export default async function PrivateProductsPage() {
-  const supabase = await createClient();
-
-  await requireAdmin(supabase);
+  await adminClient();
 
   const products: Product[] | null = await getProducts();
 

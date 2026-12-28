@@ -1,3 +1,5 @@
+import type { JSONContent } from '@tiptap/core';
+
 export interface Product {
   name: string;
   price: number;
@@ -16,9 +18,27 @@ export interface CartItem {
 }
 
 export interface JournalEntry {
+  id: number;
   title: string;
-  content: string;
+  content: JSONContent;
+  image_path: string | null;
+  image_alt: string;
+  image_width: number | null;
+  image_height: number | null;
+  // Null while the entry is a draft
+  published_at: string | null;
+  // Its address. Set when first published, then kept
+  slug: string | null;
 }
+
+// The database will not publish an entry without a picture
+export type PublishedEntry = JournalEntry & {
+  published_at: string;
+  slug: string;
+  image_path: string;
+  image_width: number;
+  image_height: number;
+};
 
 export interface PortfolioImage {
   id: number;

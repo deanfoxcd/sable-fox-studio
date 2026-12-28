@@ -19,6 +19,60 @@ body {
   border: var(--main-brown);
 }
 
+/* A journal entry, both while it is written and on the site. Tailwind strips
+   the browser's own heading and list styles. */
+.journal-content {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.journal-content p,
+.journal-content ul,
+.journal-content ol,
+.journal-content blockquote {
+  margin-bottom: 0.5em;
+}
+
+/* An empty paragraph is a blank line the writer left */
+.journal-content p {
+  min-height: 1.5em;
+}
+
+.journal-content h2 {
+  font-size: 1.5em;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0.5em 0 0.25em;
+}
+
+.journal-content ul {
+  list-style: disc;
+  padding-left: 1.5em;
+}
+
+.journal-content ol {
+  list-style: decimal;
+  padding-left: 1.5em;
+}
+
+.journal-content li > p {
+  margin: 0;
+}
+
+.journal-content blockquote {
+  padding: 0 1.5em;
+  font-style: italic;
+}
+
+.journal-content a {
+  text-decoration: underline;
+}
+
+.journal-content hr {
+  margin: 1em 0;
+}
+
 /* Force About accordion to always be transparent with white text/dividers in dark mode */
 /* .dark .accordion,
 .dark .accordion > *,

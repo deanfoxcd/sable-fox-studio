@@ -51,6 +51,14 @@ const NavbarComponent: React.FC = function () {
 
             <NavbarLink
               as={Link}
+              href='/journal'
+              active={pathname.startsWith('/journal')}
+            >
+              Journal
+            </NavbarLink>
+
+            <NavbarLink
+              as={Link}
               href='/about'
               active={pathname === '/about'}
             >

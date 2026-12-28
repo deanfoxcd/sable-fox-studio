@@ -4,7 +4,7 @@ import { siteUrl } from './_lib/site';
 
 // Store pages join this list when the shop launches
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ['/', '/portfolio', '/about', '/inquire'].map((route) => ({
+  return ['/', '/portfolio', '/journal', '/about', '/inquire'].map((route) => ({
     url: new URL(route, siteUrl).href,
   }));
 }

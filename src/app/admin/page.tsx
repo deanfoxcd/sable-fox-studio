@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { requireAdmin } from '../utils/supabase/admin';
-import { createClient } from '../utils/supabase/server';
+import { adminClient } from '../utils/supabase/adminClient';
 
 export const metadata: Metadata = { title: 'Studio admin' };
 
@@ -13,8 +12,7 @@ const tasks = [
 ];
 
 export default async function AdminPage() {
-  const supabase = await createClient();
-  await requireAdmin(supabase);
+  await adminClient();
 
   return (
     <div className='text-white mx-auto w-full max-w-md p-4'>

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { ThemeModeScript } from 'flowbite-react';
-import { Cormorant_Garamond } from 'next/font/google';
+import { Caveat, Cormorant_Garamond, Lato, Lora } from 'next/font/google';
 
 import './globals.css';
 import { siteUrl } from './_lib/site';
@@ -14,7 +14,28 @@ import { FooterComponent } from './_components/footer';
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600', '700'],
+  style: ['normal', 'italic'],
   display: 'swap',
+});
+
+// The other fonts a journal entry can use. Not preloaded: most pages have none
+const lora = Lora({
+  subsets: ['latin'],
+  style: ['normal', 'italic'],
+  variable: '--font-lora',
+  preload: false,
+});
+const lato = Lato({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-lato',
+  preload: false,
+});
+const caveat = Caveat({
+  subsets: ['latin'],
+  variable: '--font-caveat',
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -36,6 +57,7 @@ export default function RootLayout({
     <QueryProviderWrapper>
       <html
         lang='en'
+        className={`${lora.variable} ${lato.variable} ${caveat.variable}`}
         suppressHydrationWarning
       >
         <head>

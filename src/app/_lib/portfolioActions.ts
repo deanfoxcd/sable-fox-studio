@@ -2,20 +2,11 @@
 
 import { revalidatePath } from 'next/cache';
 
-import { requireAdmin } from '../utils/supabase/admin';
-import { createClient } from '../utils/supabase/server';
+import { adminClient } from '../utils/supabase/adminClient';
 import { PORTFOLIO_BUCKET, selectInOrder } from './portfolio';
+import { isValidUpload, removeUpload } from './uploads';
 
 type Result = { error?: string };
-
-// The names the upload form generates
-const UPLOAD_PATH = /^[0-9a-f-]{36}\.jpg$/;
-
-async function adminClient() {
-  const supabase = await createClient();
-  await requireAdmin(supabase);
-  return supabase;
-}
 
 function refresh() {
   revalidatePath('/portfolio');
@@ -33,12 +24,7 @@ export async function addPortfolioImage(image: {
   const alt = image.alt.trim();
   if (!alt) return { error: 'Add a description.' };
 
-  const isSize = (n: number) => Number.isInteger(n) && n > 0;
-  if (
-    !UPLOAD_PATH.test(image.path) ||
-    !isSize(image.width) ||
-    !isSize(image.height)
-  )
+  if (!isValidUpload(image))
     return { error: 'That upload was not valid. Please try again.' };
 
   const { data: images, error: readError } = await selectInOrder(supabase, 'id, position');
@@ -121,7 +107,7 @@ export async function deletePortfolioImage(id: number): Promise<Result> {
 
   const path = data[0]?.storage_path;
   // The piece is already gone from the site, so a leftover file is not an error
-  if (path) await supabase.storage.from(PORTFOLIO_BUCKET).remove([path]);
+  if (path) await removeUpload(supabase, PORTFOLIO_BUCKET, path);
 
   refresh();
   return {};
