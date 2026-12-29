@@ -1,75 +1,58 @@
-# 🦊 Sable Fox Studio Website
+# 🦊 Sable Fox Studio
 
-[![Status](https://img.shields.io/badge/Status-In%20Progress-orange?style=flat-square)](https://github.com/deanfoxcd/sable-fox-studio)
+A website for the art studio of Isabelle Fox in the foothills of the Smoky Mountains, Tennessee. Visitors can see the artwork, read the journal, join the newsletter and ask about commissions. The artist runs the portfolio and journal from a private admin area, with no code changes needed.
 
-A beautiful, modern website for Sable Fox Studio – a custom art studio in Knoxville, TN. This site is designed to showcase artwork, provide information about the artist, and offer a seamless way for visitors to inquire about commissions or connect via social media.
+**Live site:** [sablefoxstudio.com](https://www.sablefoxstudio.com) · **Shop:** coming soon
 
----
+![Home page of Sable Fox Studio](docs/screenshots/home.jpg)
 
-## 🚀 Live Demo
-
-👉 [Visit the Sable Fox Studio Website](https://sable-fox-studio.vercel.app)
+| Portfolio | About |
+| --- | --- |
+| ![Portfolio gallery](docs/screenshots/portfolio.jpg) | ![About the artist](docs/screenshots/about.jpg) |
 
 ---
 
 ## ✨ Features
 
-- Browse portfolio of artwork and projects
-- Responsive design
-- Modern UI powered by React
-- Easy-to-use commission inquiry form
-- Social media integration
-- Journal written from the admin area, with formatting and one picture per entry
+**For visitors**
+
+- Portfolio gallery in a masonry layout, with a full-size image view
+- Journal where each entry has a picture and its own shareable address
+- Newsletter signup and an inquiry form that emails the studio, both with reCAPTCHA
+- Page titles, descriptions and a sitemap for search engines
+
+**For the artist**
+
+- Admin landing page linking to each area
+- Portfolio manager to upload, describe, reorder and delete artwork
+- Journal editor with fonts, sizes, headings, lists, quotes, links, drafts and publishing
+- Password reset by email
 
 ---
 
-## 🛠️ Getting Started (work in progress regarding Supabase)
+## 🔧 Under the Hood
 
-To run this project locally:
-
-1. **Clone the repo**
-   ```bash
-   git clone https://github.com/deanfoxcd/sable-fox-studio.git
-   cd sable-fox-studio
-   ```
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-3. **Set up environment variables**
-   - If needed, copy `.env.example` to `.env.local` and fill in any required credentials.
-4. **Start the development server**
-   ```bash
-   npm run dev
-   ```
-5. Visit [http://localhost:3000](http://localhost:3000) in your browser.
+- **Layered admin security:** access is checked in middleware and in server actions, and database row security protects the portfolio and journal.
+- **Large photos just work:** they are resized in the browser and uploaded straight to storage, which keeps them under Vercel's request size limit.
+- **Fast public pages:** the portfolio and journal are cached, and refresh as soon as the artist saves a change.
+- **No lost writing:** unsaved journal entries are kept in the browser and brought back after leaving the page.
+- **Tested:** 170 automated tests with Vitest and Testing Library.
 
 ---
 
 ## 🧰 Tech Stack
 
-- **Frontend:** Next.js (React with TypeScript, SSR and API routes), Flowbite/Flowbite-React
-- **Backend:** Supabase
-- **Deployment:** Vercel (coming 7/3)
-- **Styling:** Tailwind CSS
-
----
-
-## ⚠️ Known Issues
-
--
-
----
-
-## ✅ To Do
-
-- Implement checkout functionality and payment (probably using Square)
-- Implement dark mode and mobile views styling
+| Area | Used |
+| --- | --- |
+| Framework | Next.js 15 (App Router), React 19, TypeScript |
+| Styling | Tailwind CSS 4, Flowbite React |
+| Database, auth and file storage | Supabase |
+| Journal editor | Tiptap |
+| Email | Nodemailer with Gmail |
+| Hosting | Vercel |
 
 ---
 
 ## 📬 Contact
 
-Created by [Dean Fox](https://github.com/deanfoxcd) – feel free to reach out!
-
----
+Built by [Dean Fox](https://github.com/deanfoxcd).
