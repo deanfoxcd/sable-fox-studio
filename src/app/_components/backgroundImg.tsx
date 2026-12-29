@@ -2,6 +2,7 @@
 
 import Image, { type StaticImageData } from 'next/image';
 import { usePathname } from 'next/navigation';
+import { useState } from 'react';
 
 // Imported, not linked by path, so Next.js makes a blurred preview of each
 import home from '../../../public/images/homepage-bg.jpg';
@@ -34,7 +35,17 @@ const backgroundMap: Record<string, StaticImageData> = {
   '/admin/portfolio': black,
 };
 
+// The pictures behind the menu pages, fetched ahead so that opening one of
+// those pages for the first time doesn't show a dark flash
+const menuBackgrounds = [home, shop, portfolio, journal, inquire];
+
+// A tall screen crops the sides, so it needs more than the screen width. The
+// same for both kinds of picture, so the one fetched ahead is the one shown
+const sizes = 'max(100vw, 135vh)';
+
 export default function BackgroundImage() {
+  // Set once, after the first page's own picture, so that one isn't held up
+  const [preload, setPreload] = useState(false);
   const pathname = usePathname();
   let bg = backgroundMap[pathname];
   if (!bg) {
@@ -65,11 +76,26 @@ export default function BackgroundImage() {
         alt=''
         fill
         priority
-        // A tall screen crops the sides, so it needs more than the screen width
-        sizes='max(100vw, 135vh)'
+        sizes={sizes}
         className='object-cover'
         draggable={false}
+        onLoad={() => setPreload(true)}
       />
+      {preload &&
+        menuBackgrounds
+          .filter((other) => other.src !== bg.src)
+          .map((other) => (
+            <Image
+              key={other.src}
+              src={other}
+              alt=''
+              fill
+              loading='eager'
+              fetchPriority='low'
+              sizes={sizes}
+              className='invisible'
+            />
+          ))}
     </div>
   );
 }
