@@ -3,10 +3,7 @@
 import { submitSignup, type SignupResult } from './signup';
 import { signupAdapters } from './signupAdapters';
 
-export async function subscribe(
-  _previous: SignupResult | null,
-  formData: FormData
-): Promise<SignupResult> {
+export async function subscribe(formData: FormData): Promise<SignupResult> {
   const signup = {
     firstName: String(formData.get('firstName') ?? ''),
     lastName: String(formData.get('lastName') ?? ''),

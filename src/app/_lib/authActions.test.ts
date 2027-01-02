@@ -24,7 +24,7 @@ const attempt = () => {
   const formData = new FormData();
   formData.set('email', 'ada@example.com');
   formData.set('password', 'made-up-password');
-  return login(null, formData);
+  return login(formData);
 };
 
 describe('login', () => {

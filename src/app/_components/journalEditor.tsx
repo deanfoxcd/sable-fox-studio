@@ -2,7 +2,7 @@
 
 import { EditorContent, useEditor } from '@tiptap/react';
 import { Button } from 'flowbite-react';
-import { useCallback, useEffect, useState, useTransition } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 import {
   clearBackup,
@@ -21,6 +21,7 @@ import { customTheme } from '@/app/styles/themes';
 import type { JournalEntry } from '@/app/types';
 import { supabase } from '@/app/utils/supabase/client';
 import JournalToolbar from './journalToolbar';
+import { useAction } from '@/app/hooks/useAction';
 import { useUnsavedWarning } from '@/app/hooks/useUnsavedWarning';
 
 interface JournalEditorProps {
@@ -44,8 +45,10 @@ export default function JournalEditor({ entry }: JournalEditorProps) {
   const [preview, setPreview] = useState('');
   const [published, setPublished] = useState(!!entry?.published_at);
   const [unsaved, setUnsaved] = useState(false);
-  const [message, setMessage] = useState('');
-  const [isPending, startTransition] = useTransition();
+  // The save may have gone through before the connection dropped
+  const { outcome, pending, run } = useAction(
+    'Something went wrong. Check the journal list in another tab before trying again.'
+  );
   const [restored, setRestored] = useState(false);
 
   const forget = useCallback(() => clearBackup(id), [id]);
@@ -70,8 +73,8 @@ export default function JournalEditor({ entry }: JournalEditorProps) {
 
   // Anything typed during a save would be marked as saved without being sent
   useEffect(() => {
-    editor?.setEditable(!isPending, false);
-  }, [editor, isPending]);
+    editor?.setEditable(!pending, false);
+  }, [editor, pending]);
 
   const show = useCallback(
     (backup: EntryBackup) => {
@@ -166,20 +169,6 @@ export default function JournalEditor({ entry }: JournalEditorProps) {
     return published ? 'Moved back to drafts.' : 'Draft saved.';
   }
 
-  const submit = (publish: boolean) => {
-    setMessage('');
-    startTransition(async () => {
-      try {
-        setMessage(await save(publish));
-      } catch {
-        // The save may have gone through before the connection dropped
-        setMessage(
-          'Something went wrong. Check the journal list in another tab before trying again.'
-        );
-      }
-    });
-  };
-
   const change = (set: (value: string) => void) => (value: string) => {
     set(value);
     setUnsaved(true);
@@ -189,7 +178,7 @@ export default function JournalEditor({ entry }: JournalEditorProps) {
     color: 'alternative',
     theme: customTheme.button,
     pill: true,
-    disabled: isPending || !editor,
+    disabled: pending || !editor,
   } as const;
 
   return (
@@ -204,7 +193,7 @@ export default function JournalEditor({ entry }: JournalEditorProps) {
           again.{' '}
           <button
             type='button'
-            disabled={isPending}
+            disabled={pending}
             onClick={discard}
             className='underline hover:cursor-pointer'
           >
@@ -217,7 +206,7 @@ export default function JournalEditor({ entry }: JournalEditorProps) {
         <span className='mb-2 block font-medium'>Title</span>
         <input
           value={title}
-          disabled={isPending}
+          disabled={pending}
           onChange={(e) => change(setTitle)(e.target.value)}
           className={darkInputStyle}
         />
@@ -236,7 +225,7 @@ export default function JournalEditor({ entry }: JournalEditorProps) {
         )}
         <input
           type='file'
-          disabled={isPending}
+          disabled={pending}
           accept='image/jpeg,image/png,image/webp'
           className={`${darkInputStyle} cursor-pointer`}
           // Clears the chosen file's name once it is saved
@@ -252,7 +241,7 @@ export default function JournalEditor({ entry }: JournalEditorProps) {
         <span className='mb-2 block font-medium'>Picture description</span>
         <input
           value={imageAlt}
-          disabled={isPending}
+          disabled={pending}
           onChange={(e) => change(setImageAlt)(e.target.value)}
           className={darkInputStyle}
           placeholder='Painting of a red fox asleep in snow'
@@ -265,7 +254,7 @@ export default function JournalEditor({ entry }: JournalEditorProps) {
       <div className='rounded-lg border border-gray-600'>
         {/* Its buttons would still change the text while it is being saved */}
         <fieldset
-          disabled={isPending}
+          disabled={pending}
           className='contents'
         >
           {editor && <JournalToolbar editor={editor} />}
@@ -276,18 +265,18 @@ export default function JournalEditor({ entry }: JournalEditorProps) {
       <div className='flex flex-wrap gap-2'>
         <Button
           {...buttonProps}
-          onClick={() => submit(true)}
+          onClick={() => run(() => save(true))}
         >
           {published ? 'Publish changes' : 'Publish'}
         </Button>
         <Button
           {...buttonProps}
-          onClick={() => submit(false)}
+          onClick={() => run(() => save(false))}
         >
           {published ? 'Unpublish' : 'Save draft'}
         </Button>
       </div>
-      <p role='status'>{isPending ? 'Saving…' : message}</p>
+      <p role='status'>{pending ? 'Saving…' : outcome}</p>
     </div>
   );
 }

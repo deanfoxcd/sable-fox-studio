@@ -2,11 +2,11 @@
 
 import { Button } from 'flowbite-react';
 import Link from 'next/link';
-import { useActionState, useState } from 'react';
+import { useState } from 'react';
 
 import { sendResetEmail } from '@/app/_lib/passwordActions';
 import type { ResetResult } from '@/app/_lib/passwordReset';
-import { orFailed } from '@/app/_lib/orFailed';
+import { useAction } from '@/app/hooks/useAction';
 import { inputStyle } from '@/app/styles/formStyles';
 import { customTheme } from '@/app/styles/themes';
 
@@ -19,15 +19,11 @@ const resultMessages: Record<ResetResult, string> = {
 export default function ForgotPasswordForm() {
   // Controlled, so the form reset after an action keeps what was typed
   const [email, setEmail] = useState('');
-  const [result, formAction, pending] = useActionState(
-    async (_previous: ResetResult | null, formData: FormData) =>
-      orFailed(() => sendResetEmail(null, formData)),
-    null
-  );
+  const { outcome, pending, run } = useAction<ResetResult>('failed');
 
   return (
     <form
-      action={formAction}
+      action={(formData) => run(() => sendResetEmail(formData))}
       className='space-y-4 md:space-y-6'
     >
       <div>
@@ -63,7 +59,7 @@ export default function ForgotPasswordForm() {
         role='status'
         className='text-lg'
       >
-        {result && resultMessages[result]}
+        {outcome && resultMessages[outcome]}
       </p>
       <Link
         href='/login'
