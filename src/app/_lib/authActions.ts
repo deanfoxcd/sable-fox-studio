@@ -10,10 +10,7 @@ export type LoginResult =
   | 'too-many-attempts'
   | 'failed';
 
-export async function login(
-  _previous: LoginResult | null,
-  formData: FormData
-): Promise<LoginResult> {
+export async function login(formData: FormData): Promise<LoginResult> {
   const supabase = await createClient();
 
   const data = {

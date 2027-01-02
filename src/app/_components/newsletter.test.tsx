@@ -77,13 +77,14 @@ describe('Newsletter', () => {
       'Sorry, we could not sign you up. Please try again.'
     );
     expect(input('Email address').value).toBe('ada@example.com');
+    expect(reset).toHaveBeenCalledWith(7);
   });
 
   it('sends its own captcha token, then asks for a new one', async () => {
     vi.mocked(subscribe).mockResolvedValue('subscribed');
     await signUp();
 
-    const formData = vi.mocked(subscribe).mock.calls[0][1];
+    const formData = vi.mocked(subscribe).mock.calls[0][0];
     expect(formData.get('recaptchaToken')).toBe('token-123');
     expect(getResponse).toHaveBeenCalledWith(7);
     expect(reset).toHaveBeenCalledWith(7);
@@ -94,6 +95,7 @@ describe('Newsletter', () => {
 
     expect(await signUp()).toBe('Please complete the reCAPTCHA.');
     expect(subscribe).not.toHaveBeenCalled();
+    expect(reset).not.toHaveBeenCalled();
     expect(input('Email address').value).toBe('ada@example.com');
   });
 });

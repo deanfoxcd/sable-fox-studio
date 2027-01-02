@@ -2,14 +2,14 @@
 
 import { Button } from 'flowbite-react';
 import Link from 'next/link';
-import { useActionState, useState } from 'react';
+import { useState } from 'react';
 
 import { updatePassword } from '@/app/_lib/passwordActions';
 import {
   MIN_PASSWORD_LENGTH,
   type PasswordResult,
 } from '@/app/_lib/passwordReset';
-import { orFailed } from '@/app/_lib/orFailed';
+import { useAction } from '@/app/hooks/useAction';
 import { inputStyle } from '@/app/styles/formStyles';
 import { customTheme } from '@/app/styles/themes';
 
@@ -34,13 +34,9 @@ interface UpdatePasswordFormProps {
 export default function UpdatePasswordForm({ email }: UpdatePasswordFormProps) {
   // Controlled, so the form reset after an action keeps what was typed
   const [values, setValues] = useState({ password: '', confirmation: '' });
-  const [result, formAction, pending] = useActionState(
-    async (_previous: PasswordResult | null, formData: FormData) =>
-      orFailed(() => updatePassword(null, formData)),
-    null
-  );
+  const { outcome, pending, run } = useAction<PasswordResult>('failed');
 
-  if (result === 'updated')
+  if (outcome === 'updated')
     return (
       <div className='flex flex-col items-center gap-5 text-2xl'>
         <p role='status'>Your password has been changed.</p>
@@ -55,7 +51,7 @@ export default function UpdatePasswordForm({ email }: UpdatePasswordFormProps) {
 
   return (
     <form
-      action={formAction}
+      action={(formData) => run(() => updatePassword(formData))}
       className='space-y-4 md:space-y-6'
     >
       {email && <p className='text-lg'>New password for {email}</p>}
@@ -94,7 +90,7 @@ export default function UpdatePasswordForm({ email }: UpdatePasswordFormProps) {
         role='status'
         className='text-lg'
       >
-        {result && resultMessages[result]}
+        {outcome && resultMessages[outcome]}
       </p>
     </form>
   );

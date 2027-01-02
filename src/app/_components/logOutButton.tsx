@@ -1,20 +1,16 @@
 'use client';
 
 import { Button } from 'flowbite-react';
-import { useActionState } from 'react';
 
 import { logOut } from '@/app/_lib/authActions';
-import { orFailed } from '@/app/_lib/orFailed';
+import { useAction } from '@/app/hooks/useAction';
 import { customTheme } from '@/app/styles/themes';
 
 export default function LogOutButton() {
-  const [result, formAction, pending] = useActionState(
-    async () => orFailed(() => logOut()),
-    null
-  );
+  const { outcome, pending, run } = useAction<'failed'>('failed');
 
   return (
-    <form action={formAction}>
+    <form action={() => run(logOut)}>
       <Button
         color='alternative'
         theme={customTheme.button}
@@ -25,7 +21,7 @@ export default function LogOutButton() {
         Log Out
       </Button>
       <p role='status'>
-        {result && 'Sorry, we could not sign you out. Please try again.'}
+        {outcome && 'Sorry, we could not sign you out. Please try again.'}
       </p>
     </form>
   );

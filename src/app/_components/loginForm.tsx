@@ -2,10 +2,10 @@
 
 import { Button } from 'flowbite-react';
 import Link from 'next/link';
-import { useActionState, useState } from 'react';
+import { useState } from 'react';
 
 import { login, type LoginResult } from '@/app/_lib/authActions';
-import { orFailed } from '@/app/_lib/orFailed';
+import { useAction } from '@/app/hooks/useAction';
 import { inputStyle } from '@/app/styles/formStyles';
 import { customTheme } from '@/app/styles/themes';
 
@@ -18,15 +18,11 @@ const resultMessages: Record<LoginResult, string> = {
 export default function LoginForm() {
   // Controlled, so the form reset after an action keeps the email
   const [email, setEmail] = useState('');
-  const [result, formAction, pending] = useActionState(
-    async (_previous: LoginResult | null, formData: FormData) =>
-      orFailed(() => login(null, formData)),
-    null
-  );
+  const { outcome, pending, run } = useAction<LoginResult>('failed');
 
   return (
     <form
-      action={formAction}
+      action={(formData) => run(() => login(formData))}
       className='space-y-4 md:space-y-6'
     >
       <div>
@@ -87,7 +83,7 @@ export default function LoginForm() {
         role='status'
         className='text-lg text-white'
       >
-        {result && resultMessages[result]}
+        {outcome && resultMessages[outcome]}
       </p>
     </form>
   );

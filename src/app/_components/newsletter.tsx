@@ -1,29 +1,14 @@
 'use client';
 
 import { Button } from 'flowbite-react';
-import { useActionState, useRef, useState } from 'react';
-import { useFormStatus } from 'react-dom';
+import { useRef, useState } from 'react';
 
 import Recaptcha, { type RecaptchaHandle } from './recaptcha';
 import { inputStyle } from '@/app/styles/formStyles';
 import { customTheme } from '@/app/styles/themes';
 import { subscribe } from '@/app/_lib/newsletterActions';
 import type { Signup, SignupResult } from '@/app/_lib/signup';
-
-function SubmitButton() {
-  const { pending } = useFormStatus();
-  return (
-    <Button
-      theme={customTheme.button}
-      color='alternative'
-      pill
-      disabled={pending}
-      type='submit'
-    >
-      Join the club
-    </Button>
-  );
-}
+import { useAction } from '@/app/hooks/useAction';
 
 type Outcome = SignupResult | 'missing-captcha';
 
@@ -43,27 +28,24 @@ export default function Newsletter() {
 
   const captcha = useRef<RecaptchaHandle>(null);
 
-  const [result, formAction] = useActionState(
-    async (_previous: Outcome | null, formData: FormData): Promise<Outcome> => {
-      const token = captcha.current?.getToken();
-      if (!token) return 'missing-captcha';
-      formData.set('recaptchaToken', token);
+  const { outcome, pending, run } = useAction<Outcome>('failed');
 
-      let outcome: SignupResult;
-      try {
-        outcome = await subscribe(null, formData);
-      } catch {
-        // The request itself failed, e.g. the visitor is offline
-        outcome = 'failed';
-      }
-      captcha.current?.reset();
-      if (outcome === 'subscribed' || outcome === 'already-subscribed') {
+  const signUp = async (formData: FormData): Promise<Outcome> => {
+    const token = captcha.current?.getToken();
+    if (!token) return 'missing-captcha';
+    formData.set('recaptchaToken', token);
+
+    try {
+      const result = await subscribe(formData);
+      if (result === 'subscribed' || result === 'already-subscribed') {
         setFields(emptyFields);
       }
-      return outcome;
-    },
-    null
-  );
+      return result;
+    } finally {
+      // A token only works once, even if the request never arrived
+      captcha.current?.reset();
+    }
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFields({ ...fields, [e.target.name]: e.target.value });
@@ -81,7 +63,7 @@ export default function Newsletter() {
             a spot opens up on the commissions waiting list, and learn more
             about the behind the scenes in the studio!
           </p>
-          <form action={formAction}>
+          <form action={(formData) => run(() => signUp(formData))}>
             <div className='items-center mx-auto mb-3 space-y-4 max-w-screen-sm sm:flex-col sm:space-y-0'>
               <div className='flex gap-4 p-4'>
                 <label
@@ -139,14 +121,22 @@ export default function Newsletter() {
                 className='mx-auto mt-4'
               />
               <div className='flex justify-center items-center mt-4'>
-                <SubmitButton />
+                <Button
+                  theme={customTheme.button}
+                  color='alternative'
+                  pill
+                  disabled={pending}
+                  type='submit'
+                >
+                  Join the club
+                </Button>
               </div>
             </div>
             <p
               role='status'
               className='text-center text-lg'
             >
-              {result && resultMessages[result]}
+              {outcome && resultMessages[outcome]}
             </p>
           </form>
         </div>

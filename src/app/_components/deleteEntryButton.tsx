@@ -1,9 +1,9 @@
 'use client';
 
 import { Button } from 'flowbite-react';
-import { useState, useTransition } from 'react';
 
 import { deleteEntry } from '@/app/_lib/journalActions';
+import { useAction } from '@/app/hooks/useAction';
 import { customTheme } from '@/app/styles/themes';
 
 interface DeleteEntryButtonProps {
@@ -15,8 +15,9 @@ export default function DeleteEntryButton({
   id,
   title,
 }: DeleteEntryButtonProps) {
-  const [message, setMessage] = useState('');
-  const [isPending, startTransition] = useTransition();
+  const { outcome, pending, run } = useAction(
+    'Something went wrong. Reload and check the list.'
+  );
 
   return (
     <>
@@ -25,18 +26,10 @@ export default function DeleteEntryButton({
         theme={customTheme.button}
         size='sm'
         pill
-        disabled={isPending}
+        disabled={pending}
         onClick={() => {
           if (!confirm(`Delete "${title}"? This can't be undone.`)) return;
-          setMessage('');
-          startTransition(async () => {
-            try {
-              const { error } = await deleteEntry(id);
-              setMessage(error ?? '');
-            } catch {
-              setMessage('Something went wrong. Reload and check the list.');
-            }
-          });
+          run(async () => (await deleteEntry(id)).error ?? '');
         }}
       >
         Delete
@@ -45,7 +38,7 @@ export default function DeleteEntryButton({
         role='status'
         className='w-full text-sm empty:hidden'
       >
-        {message}
+        {outcome}
       </p>
     </>
   );

@@ -2,7 +2,7 @@
 
 import { Button } from 'flowbite-react';
 import Image from 'next/image';
-import { useState, useTransition } from 'react';
+import { useState } from 'react';
 
 import { PORTFOLIO_BUCKET } from '@/app/_lib/portfolio';
 import {
@@ -12,6 +12,7 @@ import {
   updatePortfolioAlt,
 } from '@/app/_lib/portfolioActions';
 import { removeUpload, uploadPhoto } from '@/app/_lib/uploads';
+import { useAction } from '@/app/hooks/useAction';
 import { darkInputStyle } from '@/app/styles/formStyles';
 import { customTheme } from '@/app/styles/themes';
 import type { PortfolioImage } from '@/app/types';
@@ -30,29 +31,23 @@ async function upload(file: File, alt: string) {
 function UploadForm() {
   const [file, setFile] = useState<File | null>(null);
   const [alt, setAlt] = useState('');
-  const [message, setMessage] = useState('');
-  const [isPending, startTransition] = useTransition();
+  // The save may have gone through before the connection dropped
+  const { outcome, pending, run } = useAction(
+    'Something went wrong. Check the list below before trying again.'
+  );
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
     if (!file) return;
 
-    setMessage('');
-    startTransition(async () => {
-      try {
-        const { error } = await upload(file, alt);
-        if (error) return setMessage(error);
-      } catch {
-        // The save may have gone through before the connection dropped
-        return setMessage(
-          'Something went wrong. Check the list below before trying again.'
-        );
-      }
+    run(async () => {
+      const { error } = await upload(file, alt);
+      if (error) return error;
       form.reset();
       setFile(null);
       setAlt('');
-      setMessage('Added to the portfolio.');
+      return 'Added to the portfolio.';
     });
   };
 
@@ -91,11 +86,11 @@ function UploadForm() {
         color='alternative'
         theme={customTheme.button}
         pill
-        disabled={isPending}
+        disabled={pending}
       >
-        {isPending ? 'Uploading…' : 'Add to portfolio'}
+        {pending ? 'Uploading…' : 'Add to portfolio'}
       </Button>
-      <p role='status'>{message}</p>
+      <p role='status'>{outcome}</p>
     </form>
   );
 }
@@ -108,16 +103,12 @@ interface ImageRowProps {
 
 function ImageRow({ image, isFirst, isLast }: ImageRowProps) {
   const [alt, setAlt] = useState(image.alt);
-  const [message, setMessage] = useState('');
-  const [isPending, startTransition] = useTransition();
+  const { outcome, pending, run } = useAction(
+    'Something went wrong. Reload and check the list.'
+  );
 
-  const run = (action: () => Promise<{ error?: string }>, done = '') => {
-    setMessage('');
-    startTransition(async () => {
-      const { error } = await action();
-      setMessage(error ?? done);
-    });
-  };
+  const runAndReport = (action: () => Promise<{ error?: string }>, done = '') =>
+    run(async () => (await action()).error ?? done);
 
   const buttonProps = {
     color: 'alternative',
@@ -146,11 +137,11 @@ function ImageRow({ image, isFirst, isLast }: ImageRowProps) {
           {alt !== image.alt && (
             <Button
               {...buttonProps}
-              disabled={isPending}
+              disabled={pending}
               onClick={() => {
                 // Match what is saved, so the button goes away
                 setAlt(alt.trim());
-                run(() => updatePortfolioAlt(image.id, alt), 'Saved.');
+                runAndReport(() => updatePortfolioAlt(image.id, alt), 'Saved.');
               }}
             >
               Save
@@ -158,24 +149,28 @@ function ImageRow({ image, isFirst, isLast }: ImageRowProps) {
           )}
           <Button
             {...buttonProps}
-            disabled={isPending || isFirst}
-            onClick={() => run(() => movePortfolioImage(image.id, 'earlier'))}
+            disabled={pending || isFirst}
+            onClick={() =>
+              runAndReport(() => movePortfolioImage(image.id, 'earlier'))
+            }
           >
             Move up
           </Button>
           <Button
             {...buttonProps}
-            disabled={isPending || isLast}
-            onClick={() => run(() => movePortfolioImage(image.id, 'later'))}
+            disabled={pending || isLast}
+            onClick={() =>
+              runAndReport(() => movePortfolioImage(image.id, 'later'))
+            }
           >
             Move down
           </Button>
           <Button
             {...buttonProps}
-            disabled={isPending}
+            disabled={pending}
             onClick={() => {
               if (confirm(`Delete "${image.alt}"? This can't be undone.`))
-                run(() => deletePortfolioImage(image.id));
+                runAndReport(() => deletePortfolioImage(image.id));
             }}
           >
             Delete
@@ -185,7 +180,7 @@ function ImageRow({ image, isFirst, isLast }: ImageRowProps) {
           role='status'
           className='text-sm'
         >
-          {message}
+          {outcome}
         </p>
       </div>
     </li>
