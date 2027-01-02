@@ -4,11 +4,11 @@ import { Caveat, Cormorant_Garamond, Lato, Lora } from 'next/font/google';
 
 import './globals.css';
 import { siteUrl } from '@/app/_lib/site';
-import BackgroundImage from '@/app/_components/backgroundImg';
+import BackgroundImage from '@/app/_components/backgroundImage';
 import FloatingCartWrapper from '@/app/_components/floatingCartWrapper';
 import Header from '@/app/_components/header';
 import Navbar from '@/app/_components/navbar';
-import QueryProviderWrapper from '@/app/providers/queryProvider';
+import QueryProvider from '@/app/providers/queryProvider';
 import FooterComponent from '@/app/_components/footer';
 
 const cormorant = Cormorant_Garamond({
@@ -54,7 +54,7 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <QueryProviderWrapper>
+    <QueryProvider>
       <html
         lang='en'
         className={`${lora.variable} ${lato.variable} ${caveat.variable}`}
@@ -80,6 +80,6 @@ export default function RootLayout({ children }: RootLayoutProps) {
           <FooterComponent />
         </body>
       </html>
-    </QueryProviderWrapper>
+    </QueryProvider>
   );
 }

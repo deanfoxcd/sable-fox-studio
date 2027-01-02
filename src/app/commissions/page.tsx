@@ -1,4 +1,4 @@
-import BackgroundImage from '@/app/_components/backgroundImg';
+import BackgroundImage from '@/app/_components/backgroundImage';
 
 export default function Commissions() {
   return (

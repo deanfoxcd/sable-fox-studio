@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import BackgroundImage from './backgroundImg';
+import BackgroundImage from './backgroundImage';
 
 // Tests have no image loader, so each picture is stood in for by its name
 const picture = vi.hoisted(() => (name: string) => ({
