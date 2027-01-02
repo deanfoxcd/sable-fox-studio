@@ -2,13 +2,13 @@
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { FooterComponent } from './footer';
+import FooterComponent from './footer';
 
 let user: { app_metadata: Record<string, unknown> } | null;
 let pathname = '/';
 
 vi.mock('next/navigation', () => ({ usePathname: () => pathname }));
-vi.mock('../utils/supabase/client', () => ({
+vi.mock('@/app/utils/supabase/client', () => ({
   supabase: {
     auth: {
       getSession: async () => ({ data: { session: user ? { user } : null } }),
@@ -22,7 +22,10 @@ afterEach(() => {
 });
 
 const logoHref = () =>
-  screen.getByAltText('Sable Fox Studio Logo').closest('a')?.getAttribute('href');
+  screen
+    .getByAltText('Sable Fox Studio Logo')
+    .closest('a')
+    ?.getAttribute('href');
 
 const admin = { app_metadata: { role: 'admin' } };
 

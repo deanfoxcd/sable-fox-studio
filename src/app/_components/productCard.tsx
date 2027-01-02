@@ -4,10 +4,10 @@ import { Card } from 'flowbite-react';
 
 import ButtonProducts from './buttonProducts';
 import QuantityPicker from './quantityPicker';
-import { Product } from '../types';
-import { getGuestId } from '../_lib/guestId';
+import { Product } from '@/app/types';
+import { getGuestId } from '@/app/_lib/guestId';
 
-interface ProductsCardProps {
+interface ProductCardProps {
   product: Product;
   role: string;
   onEdit?: () => void;
@@ -15,13 +15,13 @@ interface ProductsCardProps {
   onCartUpdate?: () => void;
 }
 
-const ProductCard: React.FC<ProductsCardProps> = function ({
+export default function ProductCard({
   product,
   role,
   onEdit,
   quantity,
   onCartUpdate,
-}) {
+}: ProductCardProps) {
   return (
     <div className='text-white shadow-2xl shadow-black'>
       <Card className='w-[350px] min-h-[420px] flex flex-col justify-between shadow-2xl overflow-hidden bg-[hsl(56,12%,65%)] border-none'>
@@ -88,6 +88,4 @@ const ProductCard: React.FC<ProductsCardProps> = function ({
       </Card>
     </div>
   );
-};
-
-export default ProductCard;
+}

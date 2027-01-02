@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-const Header: React.FC = function () {
+export default function Header() {
   return (
     <div className='relative flex items-center justify-center'>
       <h1 className='text-white !text-5xl !mt-8'>
@@ -8,6 +8,4 @@ const Header: React.FC = function () {
       </h1>
     </div>
   );
-};
-
-export default Header;
+}

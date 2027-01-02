@@ -9,9 +9,9 @@ import {
 } from 'flowbite-react';
 import { usePathname } from 'next/navigation';
 
-import { customTheme } from '../styles/themes';
+import { customTheme } from '@/app/styles/themes';
 
-const NavbarComponent: React.FC = function () {
+export default function NavbarComponent() {
   const pathname = usePathname();
 
   return (
@@ -83,6 +83,4 @@ const NavbarComponent: React.FC = function () {
       </Navbar>
     </div>
   );
-};
-
-export default NavbarComponent;
+}

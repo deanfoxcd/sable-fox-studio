@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 
-import { adminClient } from '../utils/supabase/adminClient';
+import { adminClient } from '@/app/utils/supabase/adminClient';
 import { PORTFOLIO_BUCKET, selectInOrder } from './portfolio';
 import { isValidUpload, removeUpload } from './uploads';
 
@@ -27,10 +27,15 @@ export async function addPortfolioImage(image: {
   if (!isValidUpload(image))
     return { error: 'That upload was not valid. Please try again.' };
 
-  const { data: images, error: readError } = await selectInOrder(supabase, 'id, position');
+  const { data: images, error: readError } = await selectInOrder(
+    supabase,
+    'id, position'
+  );
   if (readError) return { error: 'Could not save the image.' };
 
-  const { data } = supabase.storage.from(PORTFOLIO_BUCKET).getPublicUrl(image.path);
+  const { data } = supabase.storage
+    .from(PORTFOLIO_BUCKET)
+    .getPublicUrl(image.path);
 
   const { error } = await supabase.from('portfolio_images').insert({
     image_url: data.publicUrl,
@@ -71,7 +76,10 @@ export async function movePortfolioImage(
   const supabase = await adminClient();
   const failed = { error: 'Could not move the image.' };
 
-  const { data: images, error: readError } = await selectInOrder(supabase, 'id, position');
+  const { data: images, error: readError } = await selectInOrder(
+    supabase,
+    'id, position'
+  );
   if (readError) return failed;
 
   const from = images.findIndex((image) => image.id === id);

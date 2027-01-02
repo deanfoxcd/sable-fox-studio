@@ -13,7 +13,7 @@ vi.mock('next/navigation', () => ({
     throw new Error(`redirect:${path}`);
   },
 }));
-vi.mock('../utils/supabase/server', () => ({
+vi.mock('@/app/utils/supabase/server', () => ({
   createClient: async () => {
     const write = (name: string) => {
       writes.push(name);
@@ -43,8 +43,7 @@ vi.mock('../utils/supabase/server', () => ({
 const product = { id: '1', name: 'Fox', price: 10, description: 'A fox' };
 
 const actions = {
-  addProduct: () =>
-    addProduct({ ...product, file: new File([''], 'fox.jpg') }),
+  addProduct: () => addProduct({ ...product, file: new File([''], 'fox.jpg') }),
   updateProduct: () =>
     updateProduct(1, { ...product, imageUrl: 'https://img' }),
   deleteProduct: () => deleteProduct(1),

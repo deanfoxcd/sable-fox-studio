@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-import { siteUrl } from './_lib/site';
+import { siteUrl } from '@/app/_lib/site';
 
 // Store pages join this list when the shop launches
 export default function sitemap(): MetadataRoute.Sitemap {

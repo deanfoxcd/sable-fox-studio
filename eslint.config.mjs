@@ -13,8 +13,23 @@ const eslintConfig = [
   ...compat.extends('next/core-web-vitals', 'next/typescript'),
   {
     rules: {
-      'no-unused-vars': 'warn',
       '@typescript-eslint/no-unused-vars': 'warn',
+      'react/function-component-definition': [
+        'error',
+        { namedComponents: 'function-declaration' },
+      ],
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              // Images in public/ are outside src, so @/ can't reach them
+              regex: '^\\.\\./(?!.*public/)|^\\./.+/',
+              message: 'Import from another folder with @/app/...',
+            },
+          ],
+        },
+      ],
     },
   },
 ];

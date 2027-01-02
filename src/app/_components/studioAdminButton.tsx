@@ -3,9 +3,9 @@
 import { Button } from 'flowbite-react';
 import Link from 'next/link';
 
-import { customTheme } from '../styles/themes';
+import { customTheme } from '@/app/styles/themes';
 
-const StudioAdminButton: React.FC = function () {
+export default function StudioAdminButton() {
   return (
     <div>
       <Button
@@ -20,6 +20,4 @@ const StudioAdminButton: React.FC = function () {
       </Button>
     </div>
   );
-};
-
-export default StudioAdminButton;
+}

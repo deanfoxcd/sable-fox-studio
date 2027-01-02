@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { addToCart, getCart } from '../_lib/cartActions';
+import { addToCart, getCart } from '@/app/_lib/cartActions';
 
 export function useAddToCart() {
   const queryClient = useQueryClient();

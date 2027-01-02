@@ -3,11 +3,11 @@
 import { Button } from 'flowbite-react';
 import { useActionState } from 'react';
 
-import { logOut } from '../_lib/authActions';
-import { orFailed } from '../_lib/orFailed';
-import { customTheme } from '../styles/themes';
+import { logOut } from '@/app/_lib/authActions';
+import { orFailed } from '@/app/_lib/orFailed';
+import { customTheme } from '@/app/styles/themes';
 
-const LogOutButton: React.FC = function () {
+export default function LogOutButton() {
   const [result, formAction, pending] = useActionState(
     async () => orFailed(() => logOut()),
     null
@@ -29,6 +29,4 @@ const LogOutButton: React.FC = function () {
       </p>
     </form>
   );
-};
-
-export default LogOutButton;
+}

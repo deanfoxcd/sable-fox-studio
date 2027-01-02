@@ -1,10 +1,14 @@
 import type { MetadataRoute } from 'next';
 
-import { siteUrl } from './_lib/site';
+import { siteUrl } from '@/app/_lib/site';
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: '*', allow: '/', disallow: ['/admin', '/api', '/login'] },
+    rules: {
+      userAgent: '*',
+      allow: '/',
+      disallow: ['/admin', '/api', '/login'],
+    },
     sitemap: new URL('/sitemap.xml', siteUrl).href,
   };
 }

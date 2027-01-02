@@ -1,8 +1,8 @@
-import LoginForm from '../_components/loginForm';
-import StudioAdminButton from '../_components/studioAdminButton';
-import { createClient } from '../utils/supabase/server';
+import LoginForm from '@/app/_components/loginForm';
+import StudioAdminButton from '@/app/_components/studioAdminButton';
+import { createClient } from '@/app/utils/supabase/server';
 
-const Login: React.FC = async function () {
+export default async function Login() {
   const supabase = await createClient();
   const user = await supabase.auth.getUser();
 
@@ -27,6 +27,4 @@ const Login: React.FC = async function () {
       </section>
     </div>
   );
-};
-
-export default Login;
+}

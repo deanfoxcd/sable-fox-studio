@@ -3,17 +3,19 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
+interface EntryPreviewProps {
+  href: string;
+  title: string;
+  children: React.ReactNode;
+}
+
 // As much of an entry as fits, with a way to the rest when there is more.
 // Beside a picture it takes the picture's height, otherwise about ten lines.
 export default function EntryPreview({
   href,
   title,
   children,
-}: {
-  href: string;
-  title: string;
-  children: React.ReactNode;
-}) {
+}: EntryPreviewProps) {
   const box = useRef<HTMLDivElement>(null);
   const text = useRef<HTMLDivElement>(null);
   const [clipped, setClipped] = useState(false);

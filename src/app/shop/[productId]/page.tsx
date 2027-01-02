@@ -3,7 +3,7 @@ import Image from 'next/image';
 import ButtonProducts from '@/app/_components/buttonProducts';
 import { getProductById } from '@/app/_lib/productActions';
 
-const ProductPage = async function (props: unknown) {
+export default async function ProductPage(props: unknown) {
   const { productId } = (props as { params: { productId: string } }).params;
   const product = await getProductById(Number(productId));
 
@@ -50,6 +50,4 @@ const ProductPage = async function (props: unknown) {
       </div>
     </div>
   );
-};
-
-export default ProductPage;
+}

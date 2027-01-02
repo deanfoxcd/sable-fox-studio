@@ -21,7 +21,7 @@ const heading = 'mb-4 text-3xl lg:text-4xl font-medium';
 // About 70 characters a line
 const prose = 'max-w-[34em] text-xl lg:text-2xl leading-relaxed';
 
-const page: React.FC = function () {
+export default function About() {
   return (
     <div className='min-h-screen bg-[#C2BFCB] text-[var(--dark-brown)] px-6 py-12 lg:py-20'>
       <div className='mx-auto flex max-w-6xl flex-col gap-20 lg:gap-32'>
@@ -145,6 +145,4 @@ const page: React.FC = function () {
       </div>
     </div>
   );
-};
-
-export default page;
+}

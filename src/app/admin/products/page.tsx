@@ -1,4 +1,4 @@
-import AddProductButton from '@/app/_components/buttonAddProduct';
+import AddProductButton from '@/app/_components/addProductButton';
 import ProductsListWithModal from '@/app/_components/productsListWithModal';
 import { getProducts } from '@/app/_lib/productActions';
 import { Product } from '@/app/types';

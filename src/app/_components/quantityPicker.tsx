@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { UUIDTypes } from 'uuid';
 
-import { updateCartItem } from '../_lib/cartActions';
+import { updateCartItem } from '@/app/_lib/cartActions';
 
 interface QuantityPickerProps {
   quantity: number;
@@ -11,11 +11,11 @@ interface QuantityPickerProps {
   guestId: UUIDTypes;
 }
 
-const QuantityPicker: React.FC<QuantityPickerProps> = function ({
+export default function QuantityPicker({
   quantity,
   productId,
   guestId,
-}) {
+}: QuantityPickerProps) {
   const [qty, setQty] = useState<number>(quantity || 1);
 
   const onQuantityChange = (newValue: number) => {
@@ -72,6 +72,4 @@ const QuantityPicker: React.FC<QuantityPickerProps> = function ({
       </div>
     </form>
   );
-};
-
-export default QuantityPicker;
+}

@@ -3,21 +3,21 @@
 import { useState } from 'react';
 import { Button } from 'flowbite-react';
 
-import { Product } from '../types';
-import { customTheme } from '../styles/themes';
-import { deleteProduct, updateProduct } from '../_lib/productActions';
+import { Product } from '@/app/types';
+import { customTheme } from '@/app/styles/themes';
+import { deleteProduct, updateProduct } from '@/app/_lib/productActions';
 
-interface EditproductModalProps {
+interface EditProductModalProps {
   product: Product;
   onClose: () => void;
   isOpen: boolean;
 }
 
-const EditProductModal: React.FC<EditproductModalProps> = function ({
+export default function EditProductModal({
   product,
   onClose,
   isOpen,
-}) {
+}: EditProductModalProps) {
   const [updatedName, setUpdatedName] = useState(product.name);
   const [updatedPrice, setUpdatedPrice] = useState(product.price);
   const [updatedDescription, setUpdatedDescription] = useState(
@@ -143,6 +143,4 @@ const EditProductModal: React.FC<EditproductModalProps> = function ({
       </div>
     </div>
   );
-};
-
-export default EditProductModal;
+}

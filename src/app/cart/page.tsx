@@ -4,14 +4,14 @@ import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { Button } from 'flowbite-react';
 
-import ProductCard from '../_components/productCard';
-import { emptyCart, getCart } from '../_lib/cartActions';
-import { getGuestId } from '../_lib/guestId';
-import { CartItem, Product } from '../types';
-import { customTheme } from '../styles/themes';
-import { getProductById } from '../_lib/productActions';
+import ProductCard from '@/app/_components/productCard';
+import { emptyCart, getCart } from '@/app/_lib/cartActions';
+import { getGuestId } from '@/app/_lib/guestId';
+import { CartItem, Product } from '@/app/types';
+import { customTheme } from '@/app/styles/themes';
+import { getProductById } from '@/app/_lib/productActions';
 
-const Cart: React.FC = () => {
+export default function Cart() {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [cartProducts, setCartProducts] = useState<Product[]>([]);
   const [guestId, setGuestId] = useState<string | null>(null);
@@ -116,6 +116,4 @@ const Cart: React.FC = () => {
       )}
     </div>
   );
-};
-
-export default Cart;
+}

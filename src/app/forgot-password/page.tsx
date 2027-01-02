@@ -1,18 +1,20 @@
 import type { Metadata } from 'next';
 
-import ForgotPasswordForm from '../_components/forgotPasswordForm';
-import { LINK_ERROR } from '../_lib/passwordReset';
+import ForgotPasswordForm from '@/app/_components/forgotPasswordForm';
+import { LINK_ERROR } from '@/app/_lib/passwordReset';
 
 export const metadata: Metadata = {
   title: 'Reset password',
   robots: { index: false },
 };
 
+interface ForgotPasswordProps {
+  searchParams: Promise<{ error?: string }>;
+}
+
 export default async function ForgotPassword({
   searchParams,
-}: {
-  searchParams: Promise<{ error?: string }>;
-}) {
+}: ForgotPasswordProps) {
   const { error } = await searchParams;
 
   return (

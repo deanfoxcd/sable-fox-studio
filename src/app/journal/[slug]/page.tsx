@@ -3,17 +3,17 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
 
-import EditEntryLink from '../../_components/editEntryLink';
+import EditEntryLink from '@/app/_components/editEntryLink';
 import {
   EntryDate,
   EntryPicture,
   EntryText,
-} from '../../_components/entryParts';
+} from '@/app/_components/entryParts';
 import {
   getPublishedEntry,
   journalImageUrl,
   publicClient,
-} from '../../_lib/journal';
+} from '@/app/_lib/journal';
 
 export const revalidate = 3600;
 
@@ -27,9 +27,13 @@ const findEntry = cache((slug: string) =>
   getPublishedEntry(publicClient(), slug)
 );
 
-type Props = { params: Promise<{ slug: string }> };
+interface JournalEntryPageProps {
+  params: Promise<{ slug: string }>;
+}
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: JournalEntryPageProps): Promise<Metadata> {
   const entry = await findEntry((await params).slug);
   if (!entry) return {};
 
@@ -42,7 +46,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function JournalEntryPage({ params }: Props) {
+export default async function JournalEntryPage({
+  params,
+}: JournalEntryPageProps) {
   const entry = await findEntry((await params).slug);
   if (!entry) notFound();
 

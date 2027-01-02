@@ -7,22 +7,22 @@ import Login from './page';
 let user: { id: string } | null;
 
 // Only the server client can read the session cookies during a server render
-vi.mock('../utils/supabase/server', () => ({
+vi.mock('@/app/utils/supabase/server', () => ({
   createClient: async () => ({
     auth: { getUser: async () => ({ data: { user } }) },
   }),
 }));
-vi.mock('../utils/supabase/client', () => ({
+vi.mock('@/app/utils/supabase/client', () => ({
   supabase: { auth: { getUser: async () => ({ data: { user: null } }) } },
 }));
-vi.mock('../_lib/authActions', () => ({ login: vi.fn() }));
+vi.mock('@/app/_lib/authActions', () => ({ login: vi.fn() }));
 
 afterEach(cleanup);
 
 describe('login page', () => {
   it('says so when the visitor is already signed in', async () => {
     user = { id: '1' };
-    render(await Login({}));
+    render(await Login());
 
     expect(screen.getByText('You are already logged in')).toBeTruthy();
     expect(screen.queryByLabelText('Password')).toBeNull();
@@ -30,7 +30,7 @@ describe('login page', () => {
 
   it('shows the form to a signed-out visitor', async () => {
     user = null;
-    render(await Login({}));
+    render(await Login());
 
     expect(screen.getByLabelText('Password')).toBeTruthy();
   });

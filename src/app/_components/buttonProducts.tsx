@@ -2,12 +2,12 @@
 
 import { Button } from 'flowbite-react';
 
-import { deleteCartItem } from '../_lib/cartActions';
-import { getGuestId } from '../_lib/guestId';
-import { useAddToCart } from '../hooks/useCart';
-import { customTheme } from '../styles/themes';
+import { deleteCartItem } from '@/app/_lib/cartActions';
+import { getGuestId } from '@/app/_lib/guestId';
+import { useAddToCart } from '@/app/hooks/useCart';
+import { customTheme } from '@/app/styles/themes';
 
-interface ButtonProps {
+interface ButtonProductsProps {
   children: string;
   role: string;
   productId: string | undefined;
@@ -15,13 +15,13 @@ interface ButtonProps {
   onCartUpdate?: (() => void) | undefined;
 }
 
-const ButtonProducts: React.FC<ButtonProps> = function ({
+export default function ButtonProducts({
   children,
   role,
   productId,
   onEdit,
   onCartUpdate,
-}) {
+}: ButtonProductsProps) {
   const { mutate: addToCart, isPending } = useAddToCart();
 
   const handleClick = async () => {
@@ -52,6 +52,4 @@ const ButtonProducts: React.FC<ButtonProps> = function ({
       {children}
     </Button>
   );
-};
-
-export default ButtonProducts;
+}

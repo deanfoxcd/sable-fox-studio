@@ -3,11 +3,14 @@
 import { useEditorState } from '@tiptap/react';
 import type { Editor } from '@tiptap/react';
 
-import { FONTS, SIZES } from '../_lib/journal';
+import { FONTS, SIZES } from '@/app/_lib/journal';
 
 function setLink(editor: Editor) {
   const current = editor.getAttributes('link').href ?? '';
-  const answer = prompt('Web address (leave empty to remove the link)', current);
+  const answer = prompt(
+    'Web address (leave empty to remove the link)',
+    current
+  );
   if (answer === null) return;
 
   const chain = editor.chain().focus().extendMarkRange('link');
@@ -30,19 +33,21 @@ function setLink(editor: Editor) {
   else chain.setLink({ href }).run();
 }
 
+interface ToolbarButtonProps {
+  label: string;
+  active?: boolean;
+  disabled?: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}
+
 function ToolbarButton({
   label,
   active,
   disabled,
   onClick,
   children,
-}: {
-  label: string;
-  active?: boolean;
-  disabled?: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
+}: ToolbarButtonProps) {
   return (
     <button
       type='button'
@@ -58,7 +63,11 @@ function ToolbarButton({
   );
 }
 
-export default function JournalToolbar({ editor }: { editor: Editor }) {
+interface JournalToolbarProps {
+  editor: Editor;
+}
+
+export default function JournalToolbar({ editor }: JournalToolbarProps) {
   const state = useEditorState({
     editor,
     selector: ({ editor }) => ({

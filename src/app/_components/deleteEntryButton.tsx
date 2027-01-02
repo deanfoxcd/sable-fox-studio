@@ -3,16 +3,18 @@
 import { Button } from 'flowbite-react';
 import { useState, useTransition } from 'react';
 
-import { deleteEntry } from '../_lib/journalActions';
-import { customTheme } from '../styles/themes';
+import { deleteEntry } from '@/app/_lib/journalActions';
+import { customTheme } from '@/app/styles/themes';
+
+interface DeleteEntryButtonProps {
+  id: number;
+  title: string;
+}
 
 export default function DeleteEntryButton({
   id,
   title,
-}: {
-  id: number;
-  title: string;
-}) {
+}: DeleteEntryButtonProps) {
   const [message, setMessage] = useState('');
   const [isPending, startTransition] = useTransition();
 

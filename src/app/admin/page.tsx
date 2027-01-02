@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { adminClient } from '../utils/supabase/adminClient';
+import { adminClient } from '@/app/utils/supabase/adminClient';
 
 export const metadata: Metadata = { title: 'Studio admin' };
 

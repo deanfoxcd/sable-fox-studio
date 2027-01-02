@@ -4,18 +4,18 @@ import { Button } from 'flowbite-react';
 import Image from 'next/image';
 import { useState, useTransition } from 'react';
 
-import { PORTFOLIO_BUCKET } from '../_lib/portfolio';
+import { PORTFOLIO_BUCKET } from '@/app/_lib/portfolio';
 import {
   addPortfolioImage,
   deletePortfolioImage,
   movePortfolioImage,
   updatePortfolioAlt,
-} from '../_lib/portfolioActions';
-import { removeUpload, uploadPhoto } from '../_lib/uploads';
-import { darkInputStyle } from '../styles/formStyles';
-import { customTheme } from '../styles/themes';
-import type { PortfolioImage } from '../types';
-import { supabase } from '../utils/supabase/client';
+} from '@/app/_lib/portfolioActions';
+import { removeUpload, uploadPhoto } from '@/app/_lib/uploads';
+import { darkInputStyle } from '@/app/styles/formStyles';
+import { customTheme } from '@/app/styles/themes';
+import type { PortfolioImage } from '@/app/types';
+import { supabase } from '@/app/utils/supabase/client';
 
 async function upload(file: File, alt: string) {
   const uploaded = await uploadPhoto(supabase, PORTFOLIO_BUCKET, file);
@@ -100,15 +100,13 @@ function UploadForm() {
   );
 }
 
-function ImageRow({
-  image,
-  isFirst,
-  isLast,
-}: {
+interface ImageRowProps {
   image: PortfolioImage;
   isFirst: boolean;
   isLast: boolean;
-}) {
+}
+
+function ImageRow({ image, isFirst, isLast }: ImageRowProps) {
   const [alt, setAlt] = useState(image.alt);
   const [message, setMessage] = useState('');
   const [isPending, startTransition] = useTransition();
@@ -194,11 +192,11 @@ function ImageRow({
   );
 }
 
-export default function PortfolioManager({
-  images,
-}: {
+interface PortfolioManagerProps {
   images: PortfolioImage[];
-}) {
+}
+
+export default function PortfolioManager({ images }: PortfolioManagerProps) {
   return (
     <div className='space-y-6'>
       <UploadForm />

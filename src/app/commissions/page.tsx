@@ -1,12 +1,10 @@
-import BackgroundImage from '../_components/backgroundImg';
+import BackgroundImage from '@/app/_components/backgroundImage';
 
-const page: React.FC = function () {
+export default function Commissions() {
   return (
     <>
       <BackgroundImage />
       <div>COMMISSIONS</div>;
     </>
   );
-};
-
-export default page;
+}

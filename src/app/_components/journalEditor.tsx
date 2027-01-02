@@ -9,21 +9,25 @@ import {
   readBackup,
   writeBackup,
   type EntryBackup,
-} from '../_lib/entryBackup';
-import { JOURNAL_BUCKET, journalImageUrl } from '../_lib/journal';
-import { saveEntry, type EntryInput } from '../_lib/journalActions';
-import { journalExtensions } from '../_lib/journalExtensions';
-import { editEntryPath } from '../_lib/links';
-import { keepListedStyles } from '../_lib/pastedStyles';
-import { removeUpload, uploadPhoto } from '../_lib/uploads';
-import { darkInputStyle } from '../styles/formStyles';
-import { customTheme } from '../styles/themes';
-import type { JournalEntry } from '../types';
-import { supabase } from '../utils/supabase/client';
+} from '@/app/_lib/entryBackup';
+import { JOURNAL_BUCKET, journalImageUrl } from '@/app/_lib/journal';
+import { saveEntry, type EntryInput } from '@/app/_lib/journalActions';
+import { journalExtensions } from '@/app/_lib/journalExtensions';
+import { editEntryPath } from '@/app/_lib/links';
+import { keepListedStyles } from '@/app/_lib/pastedStyles';
+import { removeUpload, uploadPhoto } from '@/app/_lib/uploads';
+import { darkInputStyle } from '@/app/styles/formStyles';
+import { customTheme } from '@/app/styles/themes';
+import type { JournalEntry } from '@/app/types';
+import { supabase } from '@/app/utils/supabase/client';
 import JournalToolbar from './journalToolbar';
-import { useUnsavedWarning } from './useUnsavedWarning';
+import { useUnsavedWarning } from '@/app/hooks/useUnsavedWarning';
 
-export default function JournalEditor({ entry }: { entry?: JournalEntry }) {
+interface JournalEditorProps {
+  entry?: JournalEntry;
+}
+
+export default function JournalEditor({ entry }: JournalEditorProps) {
   const [id, setId] = useState(entry?.id);
   const [title, setTitle] = useState(entry?.title ?? '');
   const [imageAlt, setImageAlt] = useState(entry?.image_alt ?? '');

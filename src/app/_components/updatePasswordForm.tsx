@@ -4,14 +4,14 @@ import { Button } from 'flowbite-react';
 import Link from 'next/link';
 import { useActionState, useState } from 'react';
 
-import { updatePassword } from '../_lib/passwordActions';
+import { updatePassword } from '@/app/_lib/passwordActions';
 import {
   MIN_PASSWORD_LENGTH,
   type PasswordResult,
-} from '../_lib/passwordReset';
-import { orFailed } from '../_lib/orFailed';
-import { inputStyle } from '../styles/formStyles';
-import { customTheme } from '../styles/themes';
+} from '@/app/_lib/passwordReset';
+import { orFailed } from '@/app/_lib/orFailed';
+import { inputStyle } from '@/app/styles/formStyles';
+import { customTheme } from '@/app/styles/themes';
 
 const resultMessages: Record<Exclude<PasswordResult, 'updated'>, string> = {
   'too-short': `Use at least ${MIN_PASSWORD_LENGTH} characters.`,
@@ -27,7 +27,11 @@ const fields = [
   { name: 'confirmation', label: 'Repeat new password' },
 ] as const;
 
-export default function UpdatePasswordForm({ email }: { email?: string }) {
+interface UpdatePasswordFormProps {
+  email?: string;
+}
+
+export default function UpdatePasswordForm({ email }: UpdatePasswordFormProps) {
   // Controlled, so the form reset after an action keeps what was typed
   const [values, setValues] = useState({ password: '', confirmation: '' });
   const [result, formAction, pending] = useActionState(

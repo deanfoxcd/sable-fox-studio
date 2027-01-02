@@ -4,7 +4,7 @@ import { getProductById } from '@/app/_lib/productActions';
 //   params: { productId: string };
 // }
 
-const EditProduct = async (props: unknown) => {
+export default async function EditProduct(props: unknown) {
   const { productId } = (props as { params: { productId: string } }).params;
   const productArr = await getProductById(Number(productId));
   const product = productArr?.[0];
@@ -20,6 +20,4 @@ const EditProduct = async (props: unknown) => {
       <p>${product.price}</p>
     </div>
   );
-};
-
-export default EditProduct;
+}

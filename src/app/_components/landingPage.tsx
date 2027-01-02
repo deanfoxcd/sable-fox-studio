@@ -1,4 +1,4 @@
-const LandingPage: React.FC = function () {
+export default function LandingPage() {
   return (
     <section className='bg-transparent'>
       <div className='text-white px-4'>
@@ -13,6 +13,4 @@ const LandingPage: React.FC = function () {
       </div>
     </section>
   );
-};
-
-export default LandingPage;
+}

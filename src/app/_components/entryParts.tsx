@@ -1,11 +1,15 @@
 import { renderToReactElement } from '@tiptap/static-renderer/pm/react';
 import Image from 'next/image';
 
-import { formatDate, journalImageUrl, publicClient } from '../_lib/journal';
-import { journalExtensions } from '../_lib/journalExtensions';
-import type { PublishedEntry } from '../types';
+import { formatDate, journalImageUrl, publicClient } from '@/app/_lib/journal';
+import { journalExtensions } from '@/app/_lib/journalExtensions';
+import type { PublishedEntry } from '@/app/types';
 
-export function EntryDate({ entry }: { entry: PublishedEntry }) {
+interface EntryDateProps {
+  entry: PublishedEntry;
+}
+
+export function EntryDate({ entry }: EntryDateProps) {
   return (
     <time
       dateTime={entry.published_at}
@@ -16,16 +20,14 @@ export function EntryDate({ entry }: { entry: PublishedEntry }) {
   );
 }
 
-export function EntryPicture({
-  entry,
-  priority,
-  beside,
-}: {
+interface EntryPictureProps {
   entry: PublishedEntry;
   priority?: boolean;
   // Smaller, to sit next to the text in the list
   beside?: boolean;
-}) {
+}
+
+export function EntryPicture({ entry, priority, beside }: EntryPictureProps) {
   return (
     <Image
       src={journalImageUrl(publicClient(), entry.image_path)}
@@ -47,8 +49,12 @@ export function EntryPicture({
   );
 }
 
+interface EntryTextProps {
+  entry: PublishedEntry;
+}
+
 // Renders on the server from the saved document, without any raw HTML
-export function EntryText({ entry }: { entry: PublishedEntry }) {
+export function EntryText({ entry }: EntryTextProps) {
   return renderToReactElement({
     extensions: journalExtensions,
     content: entry.content,

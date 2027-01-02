@@ -3,17 +3,17 @@
 import { useState } from 'react';
 
 import ProductCard from './productCard';
-import EditProductModal from './EditProductModal';
-import { Product } from '../types';
-import { getProductById } from '../_lib/productActions';
+import EditProductModal from './editProductModal';
+import { Product } from '@/app/types';
+import { getProductById } from '@/app/_lib/productActions';
 
 interface ProductsListWithModalProps {
   products: Product[] | null;
 }
 
-const ProductsListWithModal: React.FC<ProductsListWithModalProps> = function ({
+export default function ProductsListWithModal({
   products,
-}) {
+}: ProductsListWithModalProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
@@ -52,6 +52,4 @@ const ProductsListWithModal: React.FC<ProductsListWithModalProps> = function ({
       </ul>
     </>
   );
-};
-
-export default ProductsListWithModal;
+}

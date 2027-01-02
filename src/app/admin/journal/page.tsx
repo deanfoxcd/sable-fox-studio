@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import DeleteEntryButton from '../../_components/deleteEntryButton';
-import { formatDate, getAllEntries } from '../../_lib/journal';
-import { editEntryPath } from '../../_lib/links';
-import { adminClient } from '../../utils/supabase/adminClient';
+import DeleteEntryButton from '@/app/_components/deleteEntryButton';
+import { formatDate, getAllEntries } from '@/app/_lib/journal';
+import { editEntryPath } from '@/app/_lib/links';
+import { adminClient } from '@/app/utils/supabase/adminClient';
 
 export const metadata: Metadata = { title: 'Manage journal' };
 

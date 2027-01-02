@@ -1,11 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import EditEntryLink from '../_components/editEntryLink';
-import { EntryDate, EntryPicture, EntryText } from '../_components/entryParts';
-import EntryPreview from '../_components/entryPreview';
-import { getPublishedEntries, publicClient } from '../_lib/journal';
-import { journalPath } from '../_lib/links';
+import EditEntryLink from '@/app/_components/editEntryLink';
+import {
+  EntryDate,
+  EntryPicture,
+  EntryText,
+} from '@/app/_components/entryParts';
+import EntryPreview from '@/app/_components/entryPreview';
+import { getPublishedEntries, publicClient } from '@/app/_lib/journal';
+import { journalPath } from '@/app/_lib/links';
 
 export const metadata: Metadata = {
   title: 'Journal',

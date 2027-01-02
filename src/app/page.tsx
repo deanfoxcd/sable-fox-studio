@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import ScrollToJoinSection from './_components/ScrollToJoinSection';
-import LandingPage from './_components/landingPage';
+import ScrollToJoinSection from '@/app/_components/scrollToJoinSection';
+import LandingPage from '@/app/_components/landingPage';
 
 export const metadata: Metadata = {
   description:

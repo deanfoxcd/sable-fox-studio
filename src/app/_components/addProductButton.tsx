@@ -3,9 +3,9 @@
 import { Button } from 'flowbite-react';
 import { redirect } from 'next/navigation';
 
-import { customTheme } from '../styles/themes';
+import { customTheme } from '@/app/styles/themes';
 
-const AddProductButton: React.FC = function () {
+export default function AddProductButton() {
   return (
     <Button
       color='alternative'
@@ -16,6 +16,4 @@ const AddProductButton: React.FC = function () {
       Add Product
     </Button>
   );
-};
-
-export default AddProductButton;
+}

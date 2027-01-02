@@ -5,10 +5,10 @@ import { useActionState, useRef, useState } from 'react';
 import { useFormStatus } from 'react-dom';
 
 import Recaptcha, { type RecaptchaHandle } from './recaptcha';
-import { inputStyle } from '../styles/formStyles';
-import { customTheme } from '../styles/themes';
-import { subscribe } from '../_lib/newsletterActions';
-import type { Signup, SignupResult } from '../_lib/signup';
+import { inputStyle } from '@/app/styles/formStyles';
+import { customTheme } from '@/app/styles/themes';
+import { subscribe } from '@/app/_lib/newsletterActions';
+import type { Signup, SignupResult } from '@/app/_lib/signup';
 
 function SubmitButton() {
   const { pending } = useFormStatus();
@@ -37,7 +37,7 @@ const resultMessages: Record<Outcome, string> = {
 
 const emptyFields: Signup = { firstName: '', lastName: '', email: '' };
 
-const Newsletter: React.FC = function () {
+export default function Newsletter() {
   // Controlled, so the form reset after an action keeps what was typed
   const [fields, setFields] = useState(emptyFields);
 
@@ -153,6 +153,4 @@ const Newsletter: React.FC = function () {
       </div>
     </section>
   );
-};
-
-export default Newsletter;
+}
