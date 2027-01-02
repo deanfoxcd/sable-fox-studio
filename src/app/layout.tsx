@@ -18,10 +18,6 @@ const cormorant = Cormorant_Garamond({
   display: 'swap',
 });
 
-interface RootLayoutProps {
-  children: React.ReactNode;
-}
-
 // The other fonts a journal entry can use. Not preloaded: most pages have none
 const lora = Lora({
   subsets: ['latin'],
@@ -51,6 +47,10 @@ export const metadata: Metadata = {
   openGraph: { siteName: 'Sable Fox Studio', type: 'website' },
   twitter: { card: 'summary_large_image' },
 };
+
+interface RootLayoutProps {
+  children: React.ReactNode;
+}
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
