@@ -7,7 +7,10 @@ import { FONTS, SIZES } from '../_lib/journal';
 
 function setLink(editor: Editor) {
   const current = editor.getAttributes('link').href ?? '';
-  const answer = prompt('Web address (leave empty to remove the link)', current);
+  const answer = prompt(
+    'Web address (leave empty to remove the link)',
+    current
+  );
   if (answer === null) return;
 
   const chain = editor.chain().focus().extendMarkRange('link');

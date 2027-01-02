@@ -22,7 +22,10 @@ afterEach(() => {
 });
 
 const logoHref = () =>
-  screen.getByAltText('Sable Fox Studio Logo').closest('a')?.getAttribute('href');
+  screen
+    .getByAltText('Sable Fox Studio Logo')
+    .closest('a')
+    ?.getAttribute('href');
 
 const admin = { app_metadata: { role: 'admin' } };
 

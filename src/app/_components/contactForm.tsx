@@ -22,7 +22,9 @@ const ContactForm: React.FC = function () {
     message: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [status, setStatus] = useState<keyof typeof statusMessages | null>(null);
+  const [status, setStatus] = useState<keyof typeof statusMessages | null>(
+    null
+  );
   // Changes on every send, so a repeated message is announced again
   const [attempt, setAttempt] = useState(0);
 
@@ -75,10 +77,13 @@ const ContactForm: React.FC = function () {
   };
 
   // Common classes
-  const inputClass = 'shadow-sm bg-white border border-gray-300 text-black text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 shadow-sm-light placeholder:text-gray-400';
+  const inputClass =
+    'shadow-sm bg-white border border-gray-300 text-black text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 shadow-sm-light placeholder:text-gray-400';
   const labelClass = 'block mb-2 text-lg font-medium';
-  const subjectInputClass = 'block p-3 w-full text-sm text-black bg-white rounded-lg border border-gray-300 shadow-sm focus:ring-primary-500 focus:border-primary-500 shadow-sm-light placeholder:text-gray-400';
-  const textareaClass = 'block p-2.5 w-full text-sm text-black bg-white rounded-lg shadow-sm border border-gray-300 focus:ring-primary-500 focus:border-primary-500 placeholder:text-gray-400';
+  const subjectInputClass =
+    'block p-3 w-full text-sm text-black bg-white rounded-lg border border-gray-300 shadow-sm focus:ring-primary-500 focus:border-primary-500 shadow-sm-light placeholder:text-gray-400';
+  const textareaClass =
+    'block p-2.5 w-full text-sm text-black bg-white rounded-lg shadow-sm border border-gray-300 focus:ring-primary-500 focus:border-primary-500 placeholder:text-gray-400';
 
   return (
     <div className='flex flex-col md:flex-row gap-8 !bg-[#868469] pt-8'>

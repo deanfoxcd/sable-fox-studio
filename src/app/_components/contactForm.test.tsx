@@ -70,7 +70,10 @@ describe('ContactForm', () => {
 
   it.each([
     ['the server rejects it', () => fetchMock.mockResolvedValue({ ok: false })],
-    ['the request never arrives', () => fetchMock.mockRejectedValue(new Error())],
+    [
+      'the request never arrives',
+      () => fetchMock.mockRejectedValue(new Error()),
+    ],
   ])('keeps what was typed when %s', async (_, arrange) => {
     arrange();
     fillIn();

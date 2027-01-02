@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
+import { useEffect, useImperativeHandle, useRef, type Ref } from 'react';
 
 type Grecaptcha = {
   render: (container: HTMLElement, params: { sitekey: string }) => number;
@@ -31,11 +31,11 @@ function whenReady(callback: (grecaptcha: Grecaptcha) => void) {
     callback(w.grecaptcha!);
   };
 
-  if (document.getElementById("recaptcha-script")) return;
-  const script = document.createElement("script");
-  script.id = "recaptcha-script";
+  if (document.getElementById('recaptcha-script')) return;
+  const script = document.createElement('script');
+  script.id = 'recaptcha-script';
   script.src =
-    "https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoad&render=explicit";
+    'https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoad&render=explicit';
   script.async = true;
   script.onerror = () => script.remove();
   document.body.appendChild(script);
@@ -68,7 +68,7 @@ export default function Recaptcha({
     whenReady((grecaptcha) => {
       if (removed) return;
       // Google won't render twice into one element, so use a fresh one
-      const element = document.createElement("div");
+      const element = document.createElement('div');
       container.replaceChildren(element);
       widgetId.current = grecaptcha.render(element, {
         sitekey: process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!,
@@ -79,20 +79,20 @@ export default function Recaptcha({
       removed = true;
       widgetId.current = null;
       container.replaceChildren();
-      window.removeEventListener("online", reset);
+      window.removeEventListener('online', reset);
     };
   }, []);
 
   useImperativeHandle(ref, () => ({
     getToken() {
       const grecaptcha = (window as CaptchaWindow).grecaptcha;
-      if (widgetId.current === null || !grecaptcha) return "";
+      if (widgetId.current === null || !grecaptcha) return '';
       return grecaptcha.getResponse(widgetId.current);
     },
     reset() {
       // Resetting offline would replace the widget with a broken frame
       if (navigator.onLine) resetRef.current();
-      else window.addEventListener("online", resetRef.current, { once: true });
+      else window.addEventListener('online', resetRef.current, { once: true });
     },
   }));
 
@@ -101,9 +101,9 @@ export default function Recaptcha({
     <div
       ref={containerRef}
       className={[
-        "w-fit [clip-path:inset(2px_round_10px)] [zoom:0.85]",
+        'w-fit [clip-path:inset(2px_round_10px)] [zoom:0.85]',
         className,
-      ].join(" ")}
+      ].join(' ')}
     />
   );
 }

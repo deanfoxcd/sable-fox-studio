@@ -16,7 +16,9 @@ describe('admin landing page', () => {
   it('links to each admin task', async () => {
     render(await AdminPage());
 
-    const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'));
+    const hrefs = screen
+      .getAllByRole('link')
+      .map((a) => a.getAttribute('href'));
     expect(hrefs).toEqual([
       '/admin/portfolio',
       '/admin/journal',

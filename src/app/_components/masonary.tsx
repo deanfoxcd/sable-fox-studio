@@ -8,7 +8,9 @@ import type { PortfolioImage } from '../types';
 
 const Masonary = function ({ images }: { images: PortfolioImage[] }) {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-  const [selectedImage, setSelectedImage] = useState<PortfolioImage | null>(null);
+  const [selectedImage, setSelectedImage] = useState<PortfolioImage | null>(
+    null
+  );
   const [columns, setColumns] = useState<number>(3);
 
   useEffect(() => {

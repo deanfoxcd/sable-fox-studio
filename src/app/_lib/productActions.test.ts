@@ -43,8 +43,7 @@ vi.mock('../utils/supabase/server', () => ({
 const product = { id: '1', name: 'Fox', price: 10, description: 'A fox' };
 
 const actions = {
-  addProduct: () =>
-    addProduct({ ...product, file: new File([''], 'fox.jpg') }),
+  addProduct: () => addProduct({ ...product, file: new File([''], 'fox.jpg') }),
   updateProduct: () =>
     updateProduct(1, { ...product, imageUrl: 'https://img' }),
   deleteProduct: () => deleteProduct(1),

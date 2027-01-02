@@ -115,7 +115,11 @@ describe('saveEntry', () => {
       image_height: 600,
     });
     expect(written().published_at).toEqual(expect.any(String));
-    expect(revalidated).toEqual(['/journal', '/journal/[slug]', '/admin/journal']);
+    expect(revalidated).toEqual([
+      '/journal',
+      '/journal/[slug]',
+      '/admin/journal',
+    ]);
   });
 
   it('saves a draft with no picture and no text', async () => {
@@ -138,7 +142,10 @@ describe('saveEntry', () => {
     ['a picture', { image: null }],
     ['a picture description', { imageAlt: ' ' }],
     ['some text', { content: emptyDoc }],
-    ['a known document', { content: { type: 'doc', content: [{ type: 'x' }] } }],
+    [
+      'a known document',
+      { content: { type: 'doc', content: [{ type: 'x' }] } },
+    ],
     ['an upload path', { image: { path: '../a.jpg', width: 1, height: 1 } }],
     ['a whole size', { image: { path: newPath, width: 0, height: 1 } }],
   ])('will not publish without %s', async (_what, change) => {
