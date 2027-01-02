@@ -13,7 +13,7 @@ export async function addProduct(
   const supabase = await adminClient();
   const filePath = `products/${Date.now()}_${product.file.name}`;
 
-  const { data, error: storageError } = await supabase.storage
+  const { error: storageError } = await supabase.storage
     .from('product-images')
     .upload(filePath, product.file);
 
@@ -70,7 +70,7 @@ export async function getProductById(id: number) {
 export async function updateProduct(id: number, product: Product) {
   const supabase = await adminClient();
 
-  const { data, error } = await supabase
+  const { error } = await supabase
     .from('products')
     .update({
       name: product.name,

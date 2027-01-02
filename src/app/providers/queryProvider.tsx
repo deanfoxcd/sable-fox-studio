@@ -5,18 +5,16 @@ import { ReactNode } from 'react';
 
 import cartQueryClient from '@/app/_lib/queryClient';
 
-interface QueryProviderProps {
+interface QueryProviderWrapperProps {
   children: ReactNode;
 }
 
-const QueryProviderWrapper: React.FC<QueryProviderProps> = function ({
+export default function QueryProviderWrapper({
   children,
-}) {
+}: QueryProviderWrapperProps) {
   return (
     <QueryClientProvider client={cartQueryClient}>
       {children}
     </QueryClientProvider>
   );
-};
-
-export default QueryProviderWrapper;
+}

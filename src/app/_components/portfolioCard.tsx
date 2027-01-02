@@ -5,13 +5,15 @@ import Image from 'next/image';
 
 import type { PortfolioImage } from '@/app/types';
 
-const PortfolioCard = ({
-  image,
-  onImageClick,
-}: {
+interface PortfolioCardProps {
   image: PortfolioImage;
   onImageClick: () => void;
-}) => {
+}
+
+export default function PortfolioCard({
+  image,
+  onImageClick,
+}: PortfolioCardProps) {
   return (
     <div className='text-white'>
       <Card className='w-full max-w-[350px] mx-auto flex flex-col justify-between shadow-2xl overflow-hidden !bg-[hsl(56,12%,65%)] border-none p-2'>
@@ -37,6 +39,4 @@ const PortfolioCard = ({
       </Card>
     </div>
   );
-};
-
-export default PortfolioCard;
+}

@@ -33,19 +33,21 @@ function setLink(editor: Editor) {
   else chain.setLink({ href }).run();
 }
 
+interface ToolbarButtonProps {
+  label: string;
+  active?: boolean;
+  disabled?: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}
+
 function ToolbarButton({
   label,
   active,
   disabled,
   onClick,
   children,
-}: {
-  label: string;
-  active?: boolean;
-  disabled?: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
+}: ToolbarButtonProps) {
   return (
     <button
       type='button'
@@ -61,7 +63,11 @@ function ToolbarButton({
   );
 }
 
-export default function JournalToolbar({ editor }: { editor: Editor }) {
+interface JournalToolbarProps {
+  editor: Editor;
+}
+
+export default function JournalToolbar({ editor }: JournalToolbarProps) {
   const state = useEditorState({
     editor,
     selector: ({ editor }) => ({

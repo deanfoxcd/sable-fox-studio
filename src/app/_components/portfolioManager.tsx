@@ -100,15 +100,13 @@ function UploadForm() {
   );
 }
 
-function ImageRow({
-  image,
-  isFirst,
-  isLast,
-}: {
+interface ImageRowProps {
   image: PortfolioImage;
   isFirst: boolean;
   isLast: boolean;
-}) {
+}
+
+function ImageRow({ image, isFirst, isLast }: ImageRowProps) {
   const [alt, setAlt] = useState(image.alt);
   const [message, setMessage] = useState('');
   const [isPending, startTransition] = useTransition();
@@ -194,11 +192,11 @@ function ImageRow({
   );
 }
 
-export default function PortfolioManager({
-  images,
-}: {
+interface PortfolioManagerProps {
   images: PortfolioImage[];
-}) {
+}
+
+export default function PortfolioManager({ images }: PortfolioManagerProps) {
   return (
     <div className='space-y-6'>
       <UploadForm />

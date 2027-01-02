@@ -11,7 +11,7 @@ import { CartItem, Product } from '@/app/types';
 import { customTheme } from '@/app/styles/themes';
 import { getProductById } from '@/app/_lib/productActions';
 
-const Cart: React.FC = () => {
+export default function Cart() {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [cartProducts, setCartProducts] = useState<Product[]>([]);
   const [guestId, setGuestId] = useState<string | null>(null);
@@ -116,6 +116,4 @@ const Cart: React.FC = () => {
       )}
     </div>
   );
-};
-
-export default Cart;
+}

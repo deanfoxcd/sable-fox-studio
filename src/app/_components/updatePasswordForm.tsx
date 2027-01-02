@@ -27,7 +27,11 @@ const fields = [
   { name: 'confirmation', label: 'Repeat new password' },
 ] as const;
 
-export default function UpdatePasswordForm({ email }: { email?: string }) {
+interface UpdatePasswordFormProps {
+  email?: string;
+}
+
+export default function UpdatePasswordForm({ email }: UpdatePasswordFormProps) {
   // Controlled, so the form reset after an action keeps what was typed
   const [values, setValues] = useState({ password: '', confirmation: '' });
   const [result, formAction, pending] = useActionState(

@@ -2,13 +2,15 @@ import Image from 'next/image';
 
 import type { PortfolioImage } from '@/app/types';
 
-const PortfolioImageModal = ({
-  image,
-  onClose,
-}: {
+interface PortfolioImageModalProps {
   image: PortfolioImage;
   onClose: () => void;
-}) => {
+}
+
+export default function PortfolioImageModal({
+  image,
+  onClose,
+}: PortfolioImageModalProps) {
   return (
     <div
       className='fixed inset-0 bg-opacity-90 flex items-center justify-center z-50 backdrop-blur-sm'
@@ -31,6 +33,4 @@ const PortfolioImageModal = ({
       />
     </div>
   );
-};
-
-export default PortfolioImageModal;
+}

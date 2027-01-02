@@ -13,7 +13,7 @@ const statusMessages = {
   'missing-captcha': 'Please complete the reCAPTCHA.',
 };
 
-const ContactForm: React.FC = function () {
+export default function ContactForm() {
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -246,6 +246,4 @@ const ContactForm: React.FC = function () {
       </div>
     </div>
   );
-};
-
-export default ContactForm;
+}

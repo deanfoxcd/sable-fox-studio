@@ -22,7 +22,7 @@ afterEach(cleanup);
 describe('login page', () => {
   it('says so when the visitor is already signed in', async () => {
     user = { id: '1' };
-    render(await Login({}));
+    render(await Login());
 
     expect(screen.getByText('You are already logged in')).toBeTruthy();
     expect(screen.queryByLabelText('Password')).toBeNull();
@@ -30,7 +30,7 @@ describe('login page', () => {
 
   it('shows the form to a signed-out visitor', async () => {
     user = null;
-    render(await Login({}));
+    render(await Login());
 
     expect(screen.getByLabelText('Password')).toBeTruthy();
   });

@@ -37,7 +37,7 @@ const resultMessages: Record<Outcome, string> = {
 
 const emptyFields: Signup = { firstName: '', lastName: '', email: '' };
 
-const Newsletter: React.FC = function () {
+export default function Newsletter() {
   // Controlled, so the form reset after an action keeps what was typed
   const [fields, setFields] = useState(emptyFields);
 
@@ -153,6 +153,4 @@ const Newsletter: React.FC = function () {
       </div>
     </section>
   );
-};
-
-export default Newsletter;
+}

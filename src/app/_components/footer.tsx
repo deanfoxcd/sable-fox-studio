@@ -16,7 +16,7 @@ import {
 
 import { useIsAdmin } from '@/app/hooks/useIsAdmin';
 
-export const FooterComponent: React.FC = function () {
+export default function FooterComponent() {
   const admin = useIsAdmin();
 
   return (
@@ -66,4 +66,4 @@ export const FooterComponent: React.FC = function () {
       </div>
     </Footer>
   );
-};
+}

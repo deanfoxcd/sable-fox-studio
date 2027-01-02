@@ -23,7 +23,11 @@ import { supabase } from '@/app/utils/supabase/client';
 import JournalToolbar from './journalToolbar';
 import { useUnsavedWarning } from '@/app/hooks/useUnsavedWarning';
 
-export default function JournalEditor({ entry }: { entry?: JournalEntry }) {
+interface JournalEditorProps {
+  entry?: JournalEntry;
+}
+
+export default function JournalEditor({ entry }: JournalEditorProps) {
   const [id, setId] = useState(entry?.id);
   const [title, setTitle] = useState(entry?.title ?? '');
   const [imageAlt, setImageAlt] = useState(entry?.image_alt ?? '');

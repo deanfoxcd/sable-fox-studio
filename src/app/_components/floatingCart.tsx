@@ -7,7 +7,7 @@ import { BsCart3 } from 'react-icons/bs';
 import { getGuestId } from '@/app/_lib/guestId';
 import { useCart } from '@/app/hooks/useCart';
 
-const FloatingCart: React.FC = function () {
+export default function FloatingCart() {
   const [guestId, setGuestId] = useState<string | null>(null);
 
   const { data: cart, refetch } = useCart(guestId ?? '');
@@ -40,6 +40,4 @@ const FloatingCart: React.FC = function () {
       </p>
     </div>
   );
-};
-
-export default FloatingCart;
+}

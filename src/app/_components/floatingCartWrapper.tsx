@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 
 import FloatingCart from './floatingCart';
 
-const FloatingCartWrapper = () => {
+export default function FloatingCartWrapper() {
   const pathname = usePathname();
 
   if (pathname === '/cart' || pathname.startsWith('/admin')) {
@@ -12,6 +12,4 @@ const FloatingCartWrapper = () => {
   }
 
   return <FloatingCart />;
-};
-
-export default FloatingCartWrapper;
+}

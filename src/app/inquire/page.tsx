@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     'Contact Sable Fox Studio about commissions and originals, or join the studio newsletter.',
 };
 
-const Inquire: React.FC = function () {
+export default function Inquire() {
   return (
     <div>
       <div className='text-xl items-center justify-items-center '>
@@ -18,6 +18,4 @@ const Inquire: React.FC = function () {
       </div>
     </div>
   );
-};
-
-export default Inquire;
+}

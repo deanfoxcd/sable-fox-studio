@@ -8,11 +8,13 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
+interface ForgotPasswordProps {
+  searchParams: Promise<{ error?: string }>;
+}
+
 export default async function ForgotPassword({
   searchParams,
-}: {
-  searchParams: Promise<{ error?: string }>;
-}) {
+}: ForgotPasswordProps) {
   const { error } = await searchParams;
 
   return (

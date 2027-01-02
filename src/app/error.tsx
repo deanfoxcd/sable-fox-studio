@@ -1,7 +1,11 @@
 'use client';
 
+interface PageErrorProps {
+  reset: () => void;
+}
+
 // Shown in place of a page that could not load
-export default function PageError({ reset }: { reset: () => void }) {
+export default function PageError({ reset }: PageErrorProps) {
   return (
     <div className='min-h-screen text-white mx-auto w-full max-w-2xl p-4'>
       <div className='rounded-lg bg-black/75 p-4 text-center text-xl'>

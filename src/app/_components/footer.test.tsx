@@ -2,7 +2,7 @@
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { FooterComponent } from './footer';
+import FooterComponent from './footer';
 
 let user: { app_metadata: Record<string, unknown> } | null;
 let pathname = '/';

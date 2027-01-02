@@ -6,7 +6,11 @@ import { useEffect, useState } from 'react';
 import PortfolioImageModal from './portfolioImageModal';
 import type { PortfolioImage } from '@/app/types';
 
-const Masonary = function ({ images }: { images: PortfolioImage[] }) {
+interface MasonaryProps {
+  images: PortfolioImage[];
+}
+
+export default function Masonary({ images }: MasonaryProps) {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [selectedImage, setSelectedImage] = useState<PortfolioImage | null>(
     null
@@ -68,6 +72,4 @@ const Masonary = function ({ images }: { images: PortfolioImage[] }) {
       )}
     </>
   );
-};
-
-export default Masonary;
+}

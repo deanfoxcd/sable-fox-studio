@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { addProduct } from '@/app/_lib/productActions';
 import { customTheme } from '@/app/styles/themes';
 
-const AddProduct: React.FC = function () {
+export default function AddProduct() {
   const [name, setName] = useState('');
   const [price, setPrice] = useState('0');
   const [description, setDescription] = useState('');
@@ -116,6 +116,4 @@ const AddProduct: React.FC = function () {
       </div>
     </section>
   );
-};
-
-export default AddProduct;
+}

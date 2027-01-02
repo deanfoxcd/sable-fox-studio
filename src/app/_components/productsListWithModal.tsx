@@ -11,9 +11,9 @@ interface ProductsListWithModalProps {
   products: Product[] | null;
 }
 
-const ProductsListWithModal: React.FC<ProductsListWithModalProps> = function ({
+export default function ProductsListWithModal({
   products,
-}) {
+}: ProductsListWithModalProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
@@ -52,6 +52,4 @@ const ProductsListWithModal: React.FC<ProductsListWithModalProps> = function ({
       </ul>
     </>
   );
-};
-
-export default ProductsListWithModal;
+}

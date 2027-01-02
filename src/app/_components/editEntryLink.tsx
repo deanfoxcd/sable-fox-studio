@@ -6,13 +6,12 @@ import { HiOutlinePencil } from 'react-icons/hi';
 import { useIsAdmin } from '@/app/hooks/useIsAdmin';
 import { editEntryPath } from '@/app/_lib/links';
 
-export default function EditEntryLink({
-  id,
-  title,
-}: {
+interface EditEntryLinkProps {
   id: number;
   title: string;
-}) {
+}
+
+export default function EditEntryLink({ id, title }: EditEntryLinkProps) {
   const show = useIsAdmin();
 
   if (!show) return null;

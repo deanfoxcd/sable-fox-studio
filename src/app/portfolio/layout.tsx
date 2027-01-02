@@ -1,5 +1,9 @@
 import type { Metadata } from 'next';
 
+interface PortfolioLayoutProps {
+  children: React.ReactNode;
+}
+
 // The page is a client component, which cannot export metadata
 export const metadata: Metadata = {
   title: 'Portfolio',
@@ -7,8 +11,6 @@ export const metadata: Metadata = {
     'Paintings and drawings of dogs, foxes and other animals by Isabelle Fox of Sable Fox Studio.',
 };
 
-export default function PortfolioLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function PortfolioLayout({ children }: PortfolioLayoutProps) {
   return children;
 }

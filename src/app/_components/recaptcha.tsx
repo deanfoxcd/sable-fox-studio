@@ -41,17 +41,16 @@ function whenReady(callback: (grecaptcha: Grecaptcha) => void) {
   document.body.appendChild(script);
 }
 
+interface RecaptchaProps {
+  ref: Ref<RecaptchaHandle>;
+  className?: string;
+}
+
 /**
  * One "I'm not a robot" box. A page can hold several, so each one only reads
  * and resets its own widget.
  */
-export default function Recaptcha({
-  ref,
-  className,
-}: {
-  ref: Ref<RecaptchaHandle>;
-  className?: string;
-}) {
+export default function Recaptcha({ ref, className }: RecaptchaProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetId = useRef<number | null>(null);
   const resetRef = useRef(() => {
