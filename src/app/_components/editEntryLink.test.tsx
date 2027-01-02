@@ -7,7 +7,7 @@ import EditEntryLink from './editEntryLink';
 let user: { app_metadata: Record<string, unknown> } | null;
 
 vi.mock('next/navigation', () => ({ usePathname: () => '/journal' }));
-vi.mock('../utils/supabase/client', () => ({
+vi.mock('@/app/utils/supabase/client', () => ({
   supabase: {
     auth: {
       getSession: async () => ({ data: { session: user ? { user } : null } }),

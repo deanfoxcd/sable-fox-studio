@@ -4,8 +4,8 @@ import { redirect } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { BsCart3 } from 'react-icons/bs';
 
-import { getGuestId } from '../_lib/guestId';
-import { useCart } from '../hooks/useCart';
+import { getGuestId } from '@/app/_lib/guestId';
+import { useCart } from '@/app/hooks/useCart';
 
 const FloatingCart: React.FC = function () {
   const [guestId, setGuestId] = useState<string | null>(null);

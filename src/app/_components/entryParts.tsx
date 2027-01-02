@@ -1,9 +1,9 @@
 import { renderToReactElement } from '@tiptap/static-renderer/pm/react';
 import Image from 'next/image';
 
-import { formatDate, journalImageUrl, publicClient } from '../_lib/journal';
-import { journalExtensions } from '../_lib/journalExtensions';
-import type { PublishedEntry } from '../types';
+import { formatDate, journalImageUrl, publicClient } from '@/app/_lib/journal';
+import { journalExtensions } from '@/app/_lib/journalExtensions';
+import type { PublishedEntry } from '@/app/types';
 
 export function EntryDate({ entry }: { entry: PublishedEntry }) {
   return (

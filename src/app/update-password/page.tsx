@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 
-import UpdatePasswordForm from '../_components/updatePasswordForm';
-import { LINK_ERROR_PATH } from '../_lib/passwordReset';
-import { createClient } from '../utils/supabase/server';
+import UpdatePasswordForm from '@/app/_components/updatePasswordForm';
+import { LINK_ERROR_PATH } from '@/app/_lib/passwordReset';
+import { createClient } from '@/app/utils/supabase/server';
 
 export const metadata: Metadata = {
   title: 'New password',

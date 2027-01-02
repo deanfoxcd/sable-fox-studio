@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 
-import { adminClient } from '../utils/supabase/adminClient';
+import { adminClient } from '@/app/utils/supabase/adminClient';
 import { PORTFOLIO_BUCKET, selectInOrder } from './portfolio';
 import { isValidUpload, removeUpload } from './uploads';
 

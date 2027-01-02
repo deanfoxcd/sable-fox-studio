@@ -5,10 +5,10 @@ import { useActionState, useRef, useState } from 'react';
 import { useFormStatus } from 'react-dom';
 
 import Recaptcha, { type RecaptchaHandle } from './recaptcha';
-import { inputStyle } from '../styles/formStyles';
-import { customTheme } from '../styles/themes';
-import { subscribe } from '../_lib/newsletterActions';
-import type { Signup, SignupResult } from '../_lib/signup';
+import { inputStyle } from '@/app/styles/formStyles';
+import { customTheme } from '@/app/styles/themes';
+import { subscribe } from '@/app/_lib/newsletterActions';
+import type { Signup, SignupResult } from '@/app/_lib/signup';
 
 function SubmitButton() {
   const { pending } = useFormStatus();

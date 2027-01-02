@@ -9,7 +9,7 @@ import {
 } from 'flowbite-react';
 import { usePathname } from 'next/navigation';
 
-import { customTheme } from '../styles/themes';
+import { customTheme } from '@/app/styles/themes';
 
 const NavbarComponent: React.FC = function () {
   const pathname = usePathname();

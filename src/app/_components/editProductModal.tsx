@@ -3,9 +3,9 @@
 import { useState } from 'react';
 import { Button } from 'flowbite-react';
 
-import { Product } from '../types';
-import { customTheme } from '../styles/themes';
-import { deleteProduct, updateProduct } from '../_lib/productActions';
+import { Product } from '@/app/types';
+import { customTheme } from '@/app/styles/themes';
+import { deleteProduct, updateProduct } from '@/app/_lib/productActions';
 
 interface EditproductModalProps {
   product: Product;

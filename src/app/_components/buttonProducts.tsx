@@ -2,10 +2,10 @@
 
 import { Button } from 'flowbite-react';
 
-import { deleteCartItem } from '../_lib/cartActions';
-import { getGuestId } from '../_lib/guestId';
-import { useAddToCart } from '../hooks/useCart';
-import { customTheme } from '../styles/themes';
+import { deleteCartItem } from '@/app/_lib/cartActions';
+import { getGuestId } from '@/app/_lib/guestId';
+import { useAddToCart } from '@/app/hooks/useCart';
+import { customTheme } from '@/app/styles/themes';
 
 interface ButtonProps {
   children: string;

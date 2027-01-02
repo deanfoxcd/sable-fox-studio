@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import Newsletter from '../_components/newsletter';
-import ScrollToJoinSection from '../_components/ScrollToJoinSection';
+import Newsletter from '@/app/_components/newsletter';
+import ScrollToJoinSection from '@/app/_components/scrollToJoinSection';
 
 export const metadata: Metadata = {
   title: 'Inquire',

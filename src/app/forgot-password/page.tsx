@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
-import ForgotPasswordForm from '../_components/forgotPasswordForm';
-import { LINK_ERROR } from '../_lib/passwordReset';
+import ForgotPasswordForm from '@/app/_components/forgotPasswordForm';
+import { LINK_ERROR } from '@/app/_lib/passwordReset';
 
 export const metadata: Metadata = {
   title: 'Reset password',

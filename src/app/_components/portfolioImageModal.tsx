@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-import type { PortfolioImage } from '../types';
+import type { PortfolioImage } from '@/app/types';
 
 const PortfolioImageModal = ({
   image,

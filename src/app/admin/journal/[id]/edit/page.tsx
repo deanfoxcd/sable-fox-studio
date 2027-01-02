@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-import JournalEditor from '../../../../_components/journalEditor';
-import { getEntry } from '../../../../_lib/journal';
-import { adminClient } from '../../../../utils/supabase/adminClient';
+import JournalEditor from '@/app/_components/journalEditor';
+import { getEntry } from '@/app/_lib/journal';
+import { adminClient } from '@/app/utils/supabase/adminClient';
 
 export const metadata: Metadata = { title: 'Edit journal entry' };
 

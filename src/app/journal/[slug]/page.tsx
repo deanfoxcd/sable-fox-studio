@@ -3,17 +3,17 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
 
-import EditEntryLink from '../../_components/editEntryLink';
+import EditEntryLink from '@/app/_components/editEntryLink';
 import {
   EntryDate,
   EntryPicture,
   EntryText,
-} from '../../_components/entryParts';
+} from '@/app/_components/entryParts';
 import {
   getPublishedEntry,
   journalImageUrl,
   publicClient,
-} from '../../_lib/journal';
+} from '@/app/_lib/journal';
 
 export const revalidate = 3600;
 

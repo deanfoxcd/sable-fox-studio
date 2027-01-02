@@ -3,7 +3,7 @@
 import { Button } from 'flowbite-react';
 import { redirect } from 'next/navigation';
 
-import { customTheme } from '../styles/themes';
+import { customTheme } from '@/app/styles/themes';
 
 const AddProductButton: React.FC = function () {
   return (

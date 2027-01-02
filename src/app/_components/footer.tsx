@@ -14,7 +14,7 @@ import {
   BsPinterest,
 } from 'react-icons/bs';
 
-import { useIsAdmin } from '../hooks/useIsAdmin';
+import { useIsAdmin } from '@/app/hooks/useIsAdmin';
 
 export const FooterComponent: React.FC = function () {
   const admin = useIsAdmin();

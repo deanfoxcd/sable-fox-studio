@@ -3,7 +3,7 @@
 import { useEditorState } from '@tiptap/react';
 import type { Editor } from '@tiptap/react';
 
-import { FONTS, SIZES } from '../_lib/journal';
+import { FONTS, SIZES } from '@/app/_lib/journal';
 
 function setLink(editor: Editor) {
   const current = editor.getAttributes('link').href ?? '';

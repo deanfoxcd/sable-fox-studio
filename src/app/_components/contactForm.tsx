@@ -5,7 +5,7 @@ import { Button } from 'flowbite-react';
 import { useRef, useState } from 'react';
 
 import Recaptcha, { type RecaptchaHandle } from './recaptcha';
-import { customTheme } from '../styles/themes';
+import { customTheme } from '@/app/styles/themes';
 
 const statusMessages = {
   sent: 'Thanks! Your message has been sent.',

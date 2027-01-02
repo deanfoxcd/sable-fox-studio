@@ -13,7 +13,7 @@ vi.mock('next/navigation', () => ({
     throw new Error(`redirect:${path}`);
   },
 }));
-vi.mock('../utils/supabase/server', () => ({
+vi.mock('@/app/utils/supabase/server', () => ({
   createClient: async () => {
     const write = (name: string) => {
       writes.push(name);

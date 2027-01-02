@@ -12,10 +12,10 @@ import JournalEditor from './journalEditor';
 
 let finishSave: (result: { id?: number; error?: string }) => void;
 
-vi.mock('../_lib/journalActions', () => ({
+vi.mock('@/app/_lib/journalActions', () => ({
   saveEntry: () => new Promise((resolve) => (finishSave = resolve)),
 }));
-vi.mock('../utils/supabase/client', () => ({ supabase: {} }));
+vi.mock('@/app/utils/supabase/client', () => ({ supabase: {} }));
 
 beforeEach(() => localStorage.clear());
 afterEach(cleanup);

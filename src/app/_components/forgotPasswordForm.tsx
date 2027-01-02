@@ -4,11 +4,11 @@ import { Button } from 'flowbite-react';
 import Link from 'next/link';
 import { useActionState, useState } from 'react';
 
-import { sendResetEmail } from '../_lib/passwordActions';
-import type { ResetResult } from '../_lib/passwordReset';
-import { orFailed } from '../_lib/orFailed';
-import { inputStyle } from '../styles/formStyles';
-import { customTheme } from '../styles/themes';
+import { sendResetEmail } from '@/app/_lib/passwordActions';
+import type { ResetResult } from '@/app/_lib/passwordReset';
+import { orFailed } from '@/app/_lib/orFailed';
+import { inputStyle } from '@/app/styles/formStyles';
+import { customTheme } from '@/app/styles/themes';
 
 const resultMessages: Record<ResetResult, string> = {
   sent: 'If that address has an account, a reset link is on its way. Open it in this browser.',

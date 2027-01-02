@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { UUIDTypes } from 'uuid';
 
-import { updateCartItem } from '../_lib/cartActions';
+import { updateCartItem } from '@/app/_lib/cartActions';
 
 interface QuantityPickerProps {
   quantity: number;

@@ -3,13 +3,13 @@ import { ThemeModeScript } from 'flowbite-react';
 import { Caveat, Cormorant_Garamond, Lato, Lora } from 'next/font/google';
 
 import './globals.css';
-import { siteUrl } from './_lib/site';
-import BackgroundImage from './_components/backgroundImg';
-import FloatingCartWrapper from './_components/FloatingCartWrapper';
-import Header from './_components/header';
-import Navbar from './_components/navbar';
-import QueryProviderWrapper from './providers/QueryProvider';
-import { FooterComponent } from './_components/footer';
+import { siteUrl } from '@/app/_lib/site';
+import BackgroundImage from '@/app/_components/backgroundImg';
+import FloatingCartWrapper from '@/app/_components/floatingCartWrapper';
+import Header from '@/app/_components/header';
+import Navbar from '@/app/_components/navbar';
+import QueryProviderWrapper from '@/app/providers/queryProvider';
+import { FooterComponent } from '@/app/_components/footer';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],

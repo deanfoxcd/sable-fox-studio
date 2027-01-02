@@ -24,7 +24,7 @@ vi.mock('next/navigation', () => ({
     throw new Error(`redirect:${path}`);
   },
 }));
-vi.mock('../utils/supabase/server', () => ({
+vi.mock('@/app/utils/supabase/server', () => ({
   createClient: async () => ({
     auth: { getUser: async () => ({ data: { user }, error: null }) },
     storage: {

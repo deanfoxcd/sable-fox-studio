@@ -4,9 +4,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import AdminPage from './page';
 
-vi.mock('../utils/supabase/server', () => ({ createClient: async () => ({}) }));
+vi.mock('@/app/utils/supabase/server', () => ({
+  createClient: async () => ({}),
+}));
 const requireAdmin = vi.fn();
-vi.mock('../utils/supabase/admin', () => ({
+vi.mock('@/app/utils/supabase/admin', () => ({
   requireAdmin: () => requireAdmin(),
 }));
 

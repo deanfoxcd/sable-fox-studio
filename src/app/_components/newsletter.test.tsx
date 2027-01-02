@@ -9,10 +9,10 @@ import {
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import Newsletter from './newsletter';
-import { subscribe } from '../_lib/newsletterActions';
+import { subscribe } from '@/app/_lib/newsletterActions';
 
 // The server action is the network boundary
-vi.mock('../_lib/newsletterActions', () => ({ subscribe: vi.fn() }));
+vi.mock('@/app/_lib/newsletterActions', () => ({ subscribe: vi.fn() }));
 
 // The captcha widget is Google's
 const getResponse = vi.fn<() => string>();

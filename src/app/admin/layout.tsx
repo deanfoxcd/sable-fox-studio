@@ -1,4 +1,4 @@
-import AdminNav from '../_components/adminNav';
+import AdminNav from '@/app/_components/adminNav';
 
 // Navigation only: access to /admin is guarded by the middleware
 export default function AdminLayout({

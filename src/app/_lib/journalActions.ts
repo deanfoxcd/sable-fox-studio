@@ -3,7 +3,7 @@
 import { getSchema, type JSONContent } from '@tiptap/core';
 import { revalidatePath } from 'next/cache';
 
-import { adminClient } from '../utils/supabase/adminClient';
+import { adminClient } from '@/app/utils/supabase/adminClient';
 import { JOURNAL_BUCKET } from './journal';
 import { journalExtensions } from './journalExtensions';
 import { firstFreeSlug, slugify } from './slug';

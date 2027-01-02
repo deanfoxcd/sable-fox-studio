@@ -1,7 +1,7 @@
-import ProductCard from '../_components/productCard';
+import ProductCard from '@/app/_components/productCard';
 
-import { getProducts } from '../_lib/productActions';
-import { Product } from '../types';
+import { getProducts } from '@/app/_lib/productActions';
+import { Product } from '@/app/types';
 
 export default async function Products() {
   const products = await getProducts();

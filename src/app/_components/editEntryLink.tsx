@@ -3,8 +3,8 @@
 import Link from 'next/link';
 import { HiOutlinePencil } from 'react-icons/hi';
 
-import { useIsAdmin } from '../hooks/useIsAdmin';
-import { editEntryPath } from '../_lib/links';
+import { useIsAdmin } from '@/app/hooks/useIsAdmin';
+import { editEntryPath } from '@/app/_lib/links';
 
 export default function EditEntryLink({
   id,

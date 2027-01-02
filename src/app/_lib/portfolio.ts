@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
-import type { PortfolioImage } from '../types';
+import type { PortfolioImage } from '@/app/types';
 
 export const PORTFOLIO_BUCKET = 'portfolio';
 

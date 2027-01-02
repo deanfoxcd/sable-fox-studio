@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 
-import PortfolioGallery from '../_components/portfolioGallery';
-import { getPortfolioImages } from '../_lib/portfolio';
+import PortfolioGallery from '@/app/_components/portfolioGallery';
+import { getPortfolioImages } from '@/app/_lib/portfolio';
 
 // Admin changes refresh the page at once. This catches edits made elsewhere.
 export const revalidate = 3600;

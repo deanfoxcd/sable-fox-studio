@@ -4,7 +4,7 @@ import { Masonry } from 'masonic';
 import PortfolioCard from './portfolioCard';
 import { useEffect, useState } from 'react';
 import PortfolioImageModal from './portfolioImageModal';
-import type { PortfolioImage } from '../types';
+import type { PortfolioImage } from '@/app/types';
 
 const Masonary = function ({ images }: { images: PortfolioImage[] }) {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);

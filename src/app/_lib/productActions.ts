@@ -3,9 +3,9 @@
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 
-import { Product } from '../types';
-import { adminClient } from '../utils/supabase/adminClient';
-import { createClient } from '../utils/supabase/server';
+import { Product } from '@/app/types';
+import { adminClient } from '@/app/utils/supabase/adminClient';
+import { createClient } from '@/app/utils/supabase/server';
 
 export async function addProduct(
   product: Omit<Product, 'imageUrl'> & { file: File }

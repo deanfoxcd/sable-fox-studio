@@ -4,10 +4,10 @@ import { Button } from 'flowbite-react';
 import Link from 'next/link';
 import { useActionState, useState } from 'react';
 
-import { login, type LoginResult } from '../_lib/authActions';
-import { orFailed } from '../_lib/orFailed';
-import { inputStyle } from '../styles/formStyles';
-import { customTheme } from '../styles/themes';
+import { login, type LoginResult } from '@/app/_lib/authActions';
+import { orFailed } from '@/app/_lib/orFailed';
+import { inputStyle } from '@/app/styles/formStyles';
+import { customTheme } from '@/app/styles/themes';
 
 const resultMessages: Record<LoginResult, string> = {
   'invalid-credentials': 'Wrong email or password.',

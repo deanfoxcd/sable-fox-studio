@@ -3,8 +3,8 @@
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
-import { isAdmin } from '../utils/supabase/admin';
-import { supabase } from '../utils/supabase/client';
+import { isAdmin } from '@/app/utils/supabase/admin';
+import { supabase } from '@/app/utils/supabase/client';
 
 // Asked in the browser, so public pages can still be built once for everyone.
 // This only decides what to show: the admin pages do their own check.

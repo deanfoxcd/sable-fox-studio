@@ -12,12 +12,12 @@ import ForgotPasswordForm from './forgotPasswordForm';
 import LoginForm from './loginForm';
 import LogOutButton from './logOutButton';
 import UpdatePasswordForm from './updatePasswordForm';
-import { login, logOut } from '../_lib/authActions';
-import { sendResetEmail, updatePassword } from '../_lib/passwordActions';
+import { login, logOut } from '@/app/_lib/authActions';
+import { sendResetEmail, updatePassword } from '@/app/_lib/passwordActions';
 
 // The server actions are the network boundary
-vi.mock('../_lib/authActions', () => ({ login: vi.fn(), logOut: vi.fn() }));
-vi.mock('../_lib/passwordActions', () => ({
+vi.mock('@/app/_lib/authActions', () => ({ login: vi.fn(), logOut: vi.fn() }));
+vi.mock('@/app/_lib/passwordActions', () => ({
   sendResetEmail: vi.fn(),
   updatePassword: vi.fn(),
 }));

@@ -4,8 +4,8 @@ import { Card } from 'flowbite-react';
 
 import ButtonProducts from './buttonProducts';
 import QuantityPicker from './quantityPicker';
-import { Product } from '../types';
-import { getGuestId } from '../_lib/guestId';
+import { Product } from '@/app/types';
+import { getGuestId } from '@/app/_lib/guestId';
 
 interface ProductsCardProps {
   product: Product;
